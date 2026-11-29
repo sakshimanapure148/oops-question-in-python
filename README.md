@@ -71,9 +71,28 @@ Replace the filename with any exercise from the file guide below.
 | [`study_session_planner.py`](study_session_planner.py) | `StudyTopic`, `StudySession`, `StudyPlanner` | Study scheduling, time-conflict detection, session status and progress reports. |
 | [`digital_art_commission_tracker.py`](digital_art_commission_tracker.py) | `Client`, `Commission`, `CommissionTracker` | Client details, adding commissions, updating status, displaying and searching commissions. |
 | [`travel_planner.py`](travel_planner.py) | `Destination`, `Trip`, `TravelPlanner` | Adding trips, displaying travel plans, trip budgets and searching by trip ID. |
+| [`cafe_visit_journal.py`](cafe_visit_journal.py) | `Cafe`, `Visit`, `CafeJournal` | Saving cafe visits, validating ratings, searching cafes and calculating average ratings. |
 | [`parcel_delivery_tracking_tests.py`](parcel_delivery_tracking_tests.py) | `ParcelTests` | Unit tests for parcel charges, validation, delivery status and duplicate IDs. |
 
 ## Daily OOP Projects
+
+### 29 November 2026 — Cafe Visit Journal
+
+**File:** [`cafe_visit_journal.py`](cafe_visit_journal.py)
+
+- Stores cafe names and city details.
+- Saves each visit with a date, rating and short note.
+- Validates ratings from 1 to 5.
+- Displays all saved visits and searches by cafe name.
+- Calculates the average rating of all visits.
+
+**Concepts:** classes, objects, constructors, methods, lists, validation, searching and average calculation.
+
+Run:
+
+```bash
+python cafe_visit_journal.py
+```
 
 ### 28 November 2026 — Travel Planner
 
