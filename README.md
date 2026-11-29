@@ -71,14 +71,14 @@ Replace the filename with any exercise from the file guide below.
 | [`study_session_planner.py`](study_session_planner.py) | `StudyTopic`, `StudySession`, `StudyPlanner` | Study scheduling, time-conflict detection, session status and progress reports. |
 | [`digital_art_commission_tracker.py`](digital_art_commission_tracker.py) | `Client`, `Commission`, `CommissionTracker` | Client details, adding commissions, updating status, displaying and searching commissions. |
 | [`travel_planner.py`](travel_planner.py) | `Destination`, `Trip`, `TravelPlanner` | Adding trips, displaying travel plans, trip budgets and searching by trip ID. |
-| [`cafe_visit_journal.py`](cafe_visit_journal.py) | `Cafe`, `CafeJournal` | Adding cafes, displaying cafe details, validating ratings and searching by cafe name. |
+| [`cafe_visits.py`](cafe_visits.py) | `Cafe`, `CafeJournal` | Adding cafes, displaying cafe details, validating ratings and searching by cafe name. |
 | [`parcel_delivery_tracking_tests.py`](parcel_delivery_tracking_tests.py) | `ParcelTests` | Unit tests for parcel charges, validation, delivery status and duplicate IDs. |
 
 ## Daily OOP Projects
 
 ### 29 November 2026 — Cafe Visit Journal
 
-**File:** [`cafe_visit_journal.py`](cafe_visit_journal.py)
+**File:** [`cafe_visits.py`](cafe_visits.py)
 
 - Creates cafe objects with a name, city and rating.
 - Adds cafes to a simple journal list.
@@ -91,7 +91,7 @@ Replace the filename with any exercise from the file guide below.
 Run:
 
 ```bash
-python cafe_visit_journal.py
+python cafe_visits.py
 ```
 
 ### 28 November 2026 — Travel Planner
