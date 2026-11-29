@@ -1,92 +1,61 @@
-# Cafe Visit Journal - Python OOP Project
+# Cafe Visit Journal
 
 class Cafe:
-    def __init__(self, name, city):
+    def __init__(self, name, city, rating):
         self.name = name
         self.city = city
-
-    def show_cafe(self):
-        print(self.name + " - " + self.city)
-
-
-class Visit:
-    def __init__(self, cafe, date, rating, note):
-        if rating < 1 or rating > 5:
-            raise ValueError("Rating must be between 1 and 5.")
-
-        self.cafe = cafe
-        self.date = date
         self.rating = rating
-        self.note = note
 
-    def show_visit(self):
-        print("\nCafe:", self.cafe.name)
-        print("City:", self.cafe.city)
-        print("Visit date:", self.date)
+    def show_details(self):
+        print("Cafe Name:", self.name)
+        print("City:", self.city)
         print("Rating:", self.rating, "/ 5")
-        print("Note:", self.note)
 
 
 class CafeJournal:
     def __init__(self):
-        self.visits = []
+        self.cafes = []
 
-    def add_visit(self, visit):
-        self.visits.append(visit)
-        print("Cafe visit saved successfully!")
-
-    def show_all_visits(self):
-        if not self.visits:
-            print("No cafe visits saved yet.")
+    def add_cafe(self, cafe):
+        if cafe.rating < 1 or cafe.rating > 5:
+            print("Rating must be between 1 and 5.")
             return
 
-        for visit in self.visits:
-            visit.show_visit()
+        self.cafes.append(cafe)
+        print("Cafe added successfully!")
 
-    def search_cafe(self, cafe_name):
-        found = False
-
-        for visit in self.visits:
-            if visit.cafe.name.lower() == cafe_name.lower():
-                visit.show_visit()
-                found = True
-
-        if not found:
-            print("Cafe not found in your journal.")
-
-    def average_rating(self):
-        if not self.visits:
-            print("No ratings available.")
+    def show_cafes(self):
+        if len(self.cafes) == 0:
+            print("No cafes added yet.")
             return
 
-        total = 0
-        for visit in self.visits:
-            total += visit.rating
+        for cafe in self.cafes:
+            print()
+            cafe.show_details()
 
-        average = total / len(self.visits)
-        print("Average cafe rating:", round(average, 1), "/ 5")
+    def search_cafe(self, name):
+        for cafe in self.cafes:
+            if cafe.name.lower() == name.lower():
+                cafe.show_details()
+                return
+
+        print("Cafe not found.")
 
 
 def main():
     journal = CafeJournal()
 
-    cafe1 = Cafe("The Coffee House", "Nagpur")
-    cafe2 = Cafe("River View Cafe", "Varanasi")
+    cafe1 = Cafe("The Coffee House", "Nagpur", 5)
+    cafe2 = Cafe("River View Cafe", "Varanasi", 4)
 
-    visit1 = Visit(cafe1, "29-11-2026", 5, "Good coffee and peaceful place.")
-    visit2 = Visit(cafe2, "15-11-2026", 4, "Nice view and relaxing atmosphere.")
+    journal.add_cafe(cafe1)
+    journal.add_cafe(cafe2)
 
-    journal.add_visit(visit1)
-    journal.add_visit(visit2)
+    print("\nMy Cafe List")
+    journal.show_cafes()
 
-    print("\nMy Cafe Visit Journal")
-    journal.show_all_visits()
-
-    print("\nSearch Cafe")
+    print("\nSearch Result")
     journal.search_cafe("The Coffee House")
-
-    print("\nRating Summary")
-    journal.average_rating()
 
 
 if __name__ == "__main__":
