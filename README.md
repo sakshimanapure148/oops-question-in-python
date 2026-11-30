@@ -84,12 +84,14 @@ A simple Python OOP project for booking bus tickets between Mumbai and Delhi.
 
 **Features**
 - Stores passenger name and journey details.
-- Includes Mumbai to Delhi and Delhi to Mumbai routes.
+- Supports Mumbai to Delhi and Delhi to Mumbai routes.
 - Creates and books ticket objects.
 - Accepts ticket prices from Rs. 1,000 to Rs. 1,200 only.
-- Displays all successfully booked tickets.
+- Generates a booking ID for each successful booking.
+- Searches for a ticket using the passenger name.
+- Displays all booked tickets and the total collection.
 
-**OOP Concepts Practised:** classes, objects, constructors, instance methods, lists, conditions and basic validation.
+**OOP Concepts Practised:** classes, objects, constructors, instance methods, lists, loops, conditions and basic validation.
 
 **How to Run**
 
@@ -105,11 +107,12 @@ py bus_travel_ticket.py
 
 **Sample Ticket Details**
 
-| Passenger | Route | Ticket Price |
-|---|---|---:|
-| Sakshi | Mumbai to Delhi | Rs. 1,100 |
-| Aarav | Delhi to Mumbai | Rs. 1,200 |
+| Booking ID | Passenger | Route | Ticket Price |
+|---:|---|---|---:|
+| 1 | Sakshi | Mumbai to Delhi | Rs. 1,100 |
+| 2 | Aarav | Delhi to Mumbai | Rs. 1,200 |
 
+**Practice Challenge:** Add a feature to cancel a ticket using its booking ID.
 
 ### 30 November 2026 - Daily Expense Tracker
 
