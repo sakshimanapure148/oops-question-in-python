@@ -76,6 +76,24 @@ Replace the filename with any exercise from the file guide below.
 
 ## Daily OOP Projects
 
+### 30 November 2026 - Bus Travel Ticket Booking
+
+**File:** [`bus_travel_ticket.py`](bus_travel_ticket.py)
+
+- Stores passenger and journey details.
+- Creates bus ticket objects.
+- Books tickets and checks that the ticket price is valid.
+- Displays all booked tickets.
+
+**Concepts:** classes, objects, constructors, methods, lists, conditions and basic validation.
+
+Run:
+
+```bash
+python bus_travel_ticket.py
+```
+
+
 ### 30 November 2026 - Daily Expense Tracker
 
 **File:** [`daily_expense_tracker.py`](daily_expense_tracker.py)
