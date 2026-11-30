@@ -80,18 +80,19 @@ Replace the filename with any exercise from the file guide below.
 
 **File:** [`bus_travel_ticket.py`](bus_travel_ticket.py)
 
-A simple Python OOP project for booking bus tickets between Mumbai and Delhi.
+A beginner-friendly Python OOP project for booking bus tickets between Mumbai and Delhi.
 
 **Features**
-- Stores passenger name and journey details.
+- Stores passenger name, age and seat number.
+- Stores journey details: starting city and destination.
 - Supports Mumbai to Delhi and Delhi to Mumbai routes.
-- Creates and books ticket objects.
 - Accepts ticket prices from Rs. 1,000 to Rs. 1,200 only.
 - Generates a booking ID for each successful booking.
+- Checks passenger details, valid routes, ticket prices and duplicate seat numbers.
 - Searches for a ticket using the passenger name.
-- Displays all booked tickets and the total collection.
+- Displays all booked tickets and total collection.
 
-**OOP Concepts Practised:** classes, objects, constructors, instance methods, lists, loops, conditions and basic validation.
+**OOP Concepts Practised:** classes, objects, constructors, instance methods, lists, loops, conditions and validation.
 
 **How to Run**
 
@@ -105,12 +106,12 @@ On Windows:
 py bus_travel_ticket.py
 ```
 
-**Sample Ticket Details**
+**Sample Passenger and Ticket Details**
 
-| Booking ID | Passenger | Route | Ticket Price |
-|---:|---|---|---:|
-| 1 | Sakshi | Mumbai to Delhi | Rs. 1,100 |
-| 2 | Aarav | Delhi to Mumbai | Rs. 1,200 |
+| Booking ID | Passenger | Age | Seat | Route | Price |
+|---:|---|---:|---:|---|---:|
+| 1 | Sakshi | 21 | 1 | Mumbai to Delhi | Rs. 1,100 |
+| 2 | Aarav | 22 | 2 | Delhi to Mumbai | Rs. 1,200 |
 
 **Practice Challenge:** Add a feature to cancel a ticket using its booking ID.
 
