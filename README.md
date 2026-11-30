@@ -80,18 +80,35 @@ Replace the filename with any exercise from the file guide below.
 
 **File:** [`bus_travel_ticket.py`](bus_travel_ticket.py)
 
-- Stores passenger and journey details.
-- Creates bus ticket objects.
-- Books tickets and checks that the ticket price is valid.
-- Displays all booked tickets.
+A simple Python OOP project for booking bus tickets between Mumbai and Delhi.
 
-**Concepts:** classes, objects, constructors, methods, lists, conditions and basic validation.
+**Features**
+- Stores passenger name and journey details.
+- Includes Mumbai to Delhi and Delhi to Mumbai routes.
+- Creates and books ticket objects.
+- Accepts ticket prices from Rs. 1,000 to Rs. 1,200 only.
+- Displays all successfully booked tickets.
 
-Run:
+**OOP Concepts Practised:** classes, objects, constructors, instance methods, lists, conditions and basic validation.
+
+**How to Run**
 
 ```bash
 python bus_travel_ticket.py
 ```
+
+On Windows:
+
+```bash
+py bus_travel_ticket.py
+```
+
+**Sample Ticket Details**
+
+| Passenger | Route | Ticket Price |
+|---|---|---:|
+| Sakshi | Mumbai to Delhi | Rs. 1,100 |
+| Aarav | Delhi to Mumbai | Rs. 1,200 |
 
 
 ### 30 November 2026 - Daily Expense Tracker
