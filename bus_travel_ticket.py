@@ -18,8 +18,8 @@ class BusBooking:
         self.tickets = []
 
     def book_ticket(self, ticket):
-        if ticket.ticket_price <= 0:
-            print("Please enter a valid ticket price.")
+        if ticket.ticket_price < 1000 or ticket.ticket_price > 1200:
+            print("Ticket price must be between Rs. 1000 and Rs. 1200.")
             return
 
         self.tickets.append(ticket)
@@ -37,8 +37,8 @@ class BusBooking:
 if __name__ == "__main__":
     booking = BusBooking()
 
-    ticket1 = BusTicket("Sakshi", "Nagpur", "Bhopal", 650)
-    ticket2 = BusTicket("Aarav", "Nagpur", "Indore", 800)
+    ticket1 = BusTicket("Sakshi", "Mumbai", "Delhi", 1100)
+    ticket2 = BusTicket("Aarav", "Delhi", "Mumbai", 1200)
 
     booking.book_ticket(ticket1)
     booking.book_ticket(ticket2)
