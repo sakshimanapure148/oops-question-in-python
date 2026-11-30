@@ -76,6 +76,23 @@ Replace the filename with any exercise from the file guide below.
 
 ## Daily OOP Projects
 
+### 30 November 2026 - Daily Expense Tracker
+
+**File:** [`daily_expense_tracker.py`](daily_expense_tracker.py)
+
+- Creates expense objects with a title, category and amount.
+- Adds expenses to a tracker and displays saved records.
+- Calculates the total expense amount.
+
+**Concepts:** classes, objects, constructors, methods, lists, loops and object interaction.
+
+Run:
+
+```bash
+python daily_expense_tracker.py
+```
+
+
 ### 29 November 2026 — Cafe Visit Journal
 
 **File:** [`cafe_visits.py`](cafe_visits.py)
