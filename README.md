@@ -71,10 +71,40 @@ Replace the filename with any exercise from the file guide below.
 | [`study_session_planner.py`](study_session_planner.py) | `StudyTopic`, `StudySession`, `StudyPlanner` | Study scheduling, time-conflict detection, session status and progress reports. |
 | [`digital_art_commission_tracker.py`](digital_art_commission_tracker.py) | `Client`, `Commission`, `CommissionTracker` | Client details, adding commissions, updating status, displaying and searching commissions. |
 | [`travel_planner.py`](travel_planner.py) | `Destination`, `Trip`, `TravelPlanner` | Adding trips, displaying travel plans, trip budgets and searching by trip ID. |
-| [`cafe_visits.py`](cafe_visits.py) | `Cafe`, `CafeJournal` | Adding cafes, displaying cafe details, validating ratings and searching by cafe name. |\n| [`daily_expense_tracker.py`](daily_expense_tracker.py) | `Expense`, `ExpenseTracker` | Adding expenses, displaying expense details and calculating the total amount. |
+| [`cafe_visits.py`](cafe_visits.py) | `Cafe`, `CafeJournal` | Adding cafes, displaying cafe details, validating ratings and searching by cafe name. |\n| [`movie_ticket_booking_system.py`](movie_ticket_booking_system.py) | `Movie`, `Booking`, `Cinema` | Movie listings, seat availability, ticket booking, booking records and collection calculation. |
+| [`daily_expense_tracker.py`](daily_expense_tracker.py) | `Expense`, `ExpenseTracker` | Adding expenses, displaying expense details and calculating the total amount. |
 | [`parcel_delivery_tracking_tests.py`](parcel_delivery_tracking_tests.py) | `ParcelTests` | Unit tests for parcel charges, validation, delivery status and duplicate IDs. |
 
 ## Daily OOP Projects
+
+### 1 December 2026 — Movie Ticket Booking System
+
+**File:** [`movie_ticket_booking_system.py`](movie_ticket_booking_system.py)
+
+A beginner-friendly cinema booking project using Python OOP.
+
+**Features**
+- Displays available movies, show times, ticket prices and remaining seats.
+- Takes customer name and number of seats.
+- Checks invalid movie choices, empty names and seat availability.
+- Generates a booking ID and displays the ticket.
+- Shows all bookings and calculates total ticket collection.
+
+**OOP Concepts Practised:** classes, objects, constructors, instance methods, class variables, lists, loops, conditions and input validation.
+
+**How to Run**
+
+```bash
+python movie_ticket_booking_system.py
+```
+
+On Windows:
+
+```bash
+py movie_ticket_booking_system.py
+```
+
+**Practice Challenge:** Add a search option to find a booking using its booking ID.
 
 ### 30 November 2026 - Bus Travel Ticket Booking
 
