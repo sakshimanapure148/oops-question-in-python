@@ -79,7 +79,8 @@ Replace the filename with any exercise from the file guide below.
 
 ### 1 December 2026 — Movie Ticket Booking System
 
-**File:** [`movie_ticket_booking_system.py`](movie_ticket_booking_system.py)
+**File:** [`movie_ticket_booking_system.py`](movie_ticket_booking_system.py)  
+**Project documentation:** [`README_movie_ticket_booking.md`](README_movie_ticket_booking.md)
 
 A beginner-friendly cinema booking project using Python OOP.
 
