@@ -73,9 +73,41 @@ Replace the filename with any exercise from the file guide below.
 | [`travel_planner.py`](travel_planner.py) | `Destination`, `Trip`, `TravelPlanner` | Adding trips, displaying travel plans, trip budgets and searching by trip ID. |
 | [`cafe_visits.py`](cafe_visits.py) | `Cafe`, `CafeJournal` | Adding cafes, displaying cafe details, validating ratings and searching by cafe name. |\n| [`movie_ticket_booking_system.py`](movie_ticket_booking_system.py) | `Movie`, `Booking`, `Cinema` | Movie listings, seat availability, ticket booking, booking records and collection calculation. |
 | [`daily_expense_tracker.py`](daily_expense_tracker.py) | `Expense`, `ExpenseTracker` | Adding expenses, displaying expense details and calculating the total amount. |
+| [`subscription_manager.py`](subscription_manager.py) | `Subscription`, `StreamingSubscription`, `LearningSubscription`, `SubscriptionManager` | Subscription plans, inheritance, fee calculation, cancellation and polymorphism. |
 | [`parcel_delivery_tracking_tests.py`](parcel_delivery_tracking_tests.py) | `ParcelTests` | Unit tests for parcel charges, validation, delivery status and duplicate IDs. |
 
 ## Daily OOP Projects
+
+### 7 December 2026 — Subscription Manager
+
+**File:** [`subscription_manager.py`](subscription_manager.py)  
+**Project documentation:** [`README_subscription_manager.md`](README_subscription_manager.md)
+
+A small system for managing monthly streaming and learning subscriptions.
+
+**Features**
+- Adds streaming and learning subscription plans.
+- Calculates plan fees, including optional add-ons.
+- Cancels subscriptions by their ID.
+- Displays subscription status and active monthly collection.
+- Validates subscriber names, base prices and extra-screen values.
+
+**OOP Concepts Practised:** inheritance, method overriding, polymorphism, composition, constructors, validation and object interaction.
+
+**How to Run**
+
+```bash
+python subscription_manager.py
+```
+
+On Windows:
+
+```bash
+py subscription_manager.py
+```
+
+**Practice Challenge:** Add a search option to find a subscription by subscriber name.
+
 
 ### 1 December 2026 — Movie Ticket Booking System
 
