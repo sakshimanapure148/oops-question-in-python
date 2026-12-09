@@ -91,10 +91,13 @@ A simple pet clinic appointment system built with Python classes. It keeps pet a
 - Validates pet details, service names, appointment dates and fees.
 - Generates a unique appointment ID.
 - Prevents the same pet from having two active appointments on the same date.
-- Searches for an appointment using its ID.
-- Cancels appointments and calculates fees from active bookings.
+- Searches for appointments by appointment ID or owner name.
+- Cancels appointments and reschedules active bookings.
+- Prevents duplicate active appointments for the same pet on the same date.
+- Displays all bookings and a summary of active and cancelled appointments.
+- Calculates fees from active bookings only.
 
-**OOP Concepts Practised:** classes, objects, constructors, class variables, object interaction, lists, methods, validation and exception handling.
+**OOP Concepts Practised:** classes, objects, constructors, class variables, object interaction, lists, static methods, searching, validation, exception handling and basic record management.
 
 **How to Run**
 
