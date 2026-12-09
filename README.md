@@ -74,9 +74,41 @@ Replace the filename with any exercise from the file guide below.
 | [`cafe_visits.py`](cafe_visits.py) | `Cafe`, `CafeJournal` | Adding cafes, displaying cafe details, validating ratings and searching by cafe name. |\n| [`movie_ticket_booking_system.py`](movie_ticket_booking_system.py) | `Movie`, `Booking`, `Cinema` | Movie listings, seat availability, ticket booking, booking records and collection calculation. |
 | [`daily_expense_tracker.py`](daily_expense_tracker.py) | `Expense`, `ExpenseTracker` | Adding expenses, displaying expense details and calculating the total amount. |
 | [`subscription_manager.py`](subscription_manager.py) | `Subscription`, `StreamingSubscription`, `LearningSubscription`, `SubscriptionManager` | Subscription plans, inheritance, fee calculation, cancellation and polymorphism. |
+| [`pet_care_appointment_manager.py`](pet_care_appointment_manager.py) | `Pet`, `Appointment`, `PetCareManager` | Pet details, appointment booking, date and fee validation, cancellation and appointment search. |
 | [`parcel_delivery_tracking_tests.py`](parcel_delivery_tracking_tests.py) | `ParcelTests` | Unit tests for parcel charges, validation, delivery status and duplicate IDs. |
 
 ## Daily OOP Projects
+
+### 9 December 2026 — Pet Care Appointment Manager
+
+**File:** [`pet_care_appointment_manager.py`](pet_care_appointment_manager.py)
+
+A simple pet clinic appointment system built with Python classes. It keeps pet and owner details together and helps manage clinic bookings.
+
+**Features**
+- Stores each pet's name, type and owner's name.
+- Books appointments for services such as grooming and health check-ups.
+- Validates pet details, service names, appointment dates and fees.
+- Generates a unique appointment ID.
+- Prevents the same pet from having two active appointments on the same date.
+- Searches for an appointment using its ID.
+- Cancels appointments and calculates fees from active bookings.
+
+**OOP Concepts Practised:** classes, objects, constructors, class variables, object interaction, lists, methods, validation and exception handling.
+
+**How to Run**
+
+```bash
+python pet_care_appointment_manager.py
+```
+
+On Windows:
+
+```bash
+py pet_care_appointment_manager.py
+```
+
+**Practice Challenge:** Add an option to reschedule an appointment while checking that the new date does not conflict with another active booking.
 
 ### 7 December 2026 — Subscription Manager
 
