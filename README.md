@@ -51,7 +51,7 @@ Replace the filename with any exercise from the file guide below.
 
 | File | Main classes | What you will practise |
 |---|---|---|
-| [`campus_lost_and_found_manager.py`](campus_lost_and_found_manager.py) | `LostFoundItem`, `CampusLostAndFound` | Lost and found reports, item search, claim handling, status filters and summary reports. |
+| [`campus_lost_and_found_manager.py`](campus_lost_and_found_manager.py) | `LostFoundItem`, `CampusLostAndFound` | Menu-driven lost-and-found manager with automatic IDs, searching, claiming, closing, location updates, filters, dashboard and JSON file storage. |
 | [`laptop_class.py`](laptop_class.py) | `Laptop` | Classes, objects, constructors and object attributes. |
 | [`calculator.py`](calculator.py) | `Calculator` | Instance methods, arithmetic, validation and division-by-zero handling. |
 | [`employee_annual_salary_calculator.py`](employee_annual_salary_calculator.py) | `Employee` | Employee details, salary validation and annual salary calculation. |
@@ -84,32 +84,33 @@ Replace the filename with any exercise from the file guide below.
 
 **File:** [`campus_lost_and_found_manager.py`](campus_lost_and_found_manager.py)
 
-A campus help-desk project for keeping track of lost and found belongings.
+A menu-driven campus lost-and-found application. Reports are saved locally in a JSON file, so records remain available after the program is closed and opened again.
 
 **Features**
-- Records lost and found items with category, location and reporter details.
-- Assigns a unique ID to every report.
-- Searches reports by item name, category or location.
-- Marks found items as claimed and records the claimant's name.
-- Filters reports by type and status.
-- Displays a summary of lost, found, open and claimed reports.
-- Validates required details and prevents invalid claim operations.
+- Add lost or found reports with an automatically generated item ID.
+- Search by item name, category, location, reporter or report type.
+- Claim found items and store the claimant's name.
+- Update the location of an open report.
+- Close reports that are no longer active.
+- Filter records by Lost/Found type and Open/Claimed/Closed status.
+- View a dashboard with report totals.
+- Save and reload records using `lost_found_records.json`.
+- Validate input and handle invalid IDs, missing records and file errors.
 
-**OOP Concepts Practised:** classes, objects, constructors, class variables, static methods, object interaction, lists, searching, validation and exception handling.
+**OOP Concepts Practised:** classes, objects, constructors, class variables, static methods, class methods, encapsulation through methods, lists, searching, validation and exception handling.
 
 **How to Run**
-
-```bash
-python campus_lost_and_found_manager.py
-```
-
-On Windows:
 
 ```bash
 py campus_lost_and_found_manager.py
 ```
 
-**Practice Challenge:** Add a feature to update the location of an item report.
+The application creates `lost_found_records.json` in the working directory when records are saved. This file stores the application's data; it is not a Python package or an additional dependency.
+
+**Practice Challenges**
+- Add a date-based search.
+- Add an option to delete an incorrect report.
+- Write unit tests for claiming, closing and saving records.
 
 ### 9 December 2026 — Pet Care Appointment Manager
 
