@@ -51,6 +51,7 @@ Replace the filename with any exercise from the file guide below.
 
 | File | Main classes | What you will practise |
 |---|---|---|
+| [`campus_lost_and_found_manager.py`](campus_lost_and_found_manager.py) | `LostFoundItem`, `CampusLostAndFound` | Lost and found reports, item search, claim handling, status filters and summary reports. |
 | [`laptop_class.py`](laptop_class.py) | `Laptop` | Classes, objects, constructors and object attributes. |
 | [`calculator.py`](calculator.py) | `Calculator` | Instance methods, arithmetic, validation and division-by-zero handling. |
 | [`employee_annual_salary_calculator.py`](employee_annual_salary_calculator.py) | `Employee` | Employee details, salary validation and annual salary calculation. |
@@ -78,6 +79,37 @@ Replace the filename with any exercise from the file guide below.
 | [`parcel_delivery_tracking_tests.py`](parcel_delivery_tracking_tests.py) | `ParcelTests` | Unit tests for parcel charges, validation, delivery status and duplicate IDs. |
 
 ## Daily OOP Projects
+
+### 10 December 2026 — Campus Lost and Found Manager
+
+**File:** [`campus_lost_and_found_manager.py`](campus_lost_and_found_manager.py)
+
+A campus help-desk project for keeping track of lost and found belongings.
+
+**Features**
+- Records lost and found items with category, location and reporter details.
+- Assigns a unique ID to every report.
+- Searches reports by item name, category or location.
+- Marks found items as claimed and records the claimant's name.
+- Filters reports by type and status.
+- Displays a summary of lost, found, open and claimed reports.
+- Validates required details and prevents invalid claim operations.
+
+**OOP Concepts Practised:** classes, objects, constructors, class variables, static methods, object interaction, lists, searching, validation and exception handling.
+
+**How to Run**
+
+```bash
+python campus_lost_and_found_manager.py
+```
+
+On Windows:
+
+```bash
+py campus_lost_and_found_manager.py
+```
+
+**Practice Challenge:** Add a feature to update the location of an item report.
 
 ### 9 December 2026 — Pet Care Appointment Manager
 
