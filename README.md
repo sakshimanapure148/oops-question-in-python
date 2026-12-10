@@ -84,33 +84,28 @@ Replace the filename with any exercise from the file guide below.
 
 **File:** [`campus_lost_and_found_manager.py`](campus_lost_and_found_manager.py)
 
-A menu-driven campus lost-and-found application. Reports are saved locally in a JSON file, so records remain available after the program is closed and opened again.
+A simple project to manage lost and found items on a college campus.
 
-**Features**
-- Add lost or found reports with an automatically generated item ID.
-- Search by item name, category, location, reporter or report type.
-- Claim found items and store the claimant's name.
+**What it can do**
+- Add a lost or found item.
+- Give every report a unique Item ID.
+- View all reported items.
+- Search by item name, category, location or reporter name.
+- Mark a found item as claimed.
 - Update the location of an open report.
-- Close reports that are no longer active.
-- Filter records by Lost/Found type and Open/Claimed/Closed status.
-- View a dashboard with report totals.
-- Save and reload records using `lost_found_records.json`.
-- Validate input and handle invalid IDs, missing records and file errors.
+- Close a report.
+- Show a count of lost, found, open, claimed and closed reports.
+- Save records in a JSON file and load them next time.
 
-**OOP Concepts Practised:** classes, objects, constructors, class variables, static methods, class methods, encapsulation through methods, lists, searching, validation and exception handling.
+**Concepts Practised:** classes, objects, constructors, methods, lists, loops, if-else, functions and basic JSON file handling.
 
-**How to Run**
+**Run on Windows**
 
 ```bash
 py campus_lost_and_found_manager.py
 ```
 
-The application creates `lost_found_records.json` in the working directory when records are saved. This file stores the application's data; it is not a Python package or an additional dependency.
-
-**Practice Challenges**
-- Add a date-based search.
-- Add an option to delete an incorrect report.
-- Write unit tests for claiming, closing and saving records.
+**Practice Challenge:** Add an option to delete a report by Item ID.
 
 ### 9 December 2026 — Pet Care Appointment Manager
 
