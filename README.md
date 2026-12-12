@@ -76,7 +76,7 @@ Replace the filename with any exercise from the file guide below.
 | [`daily_expense_tracker.py`](daily_expense_tracker.py) | `Expense`, `ExpenseTracker` | Adding expenses, displaying expense details and calculating the total amount. |
 | [`subscription_manager.py`](subscription_manager.py) | `Subscription`, `StreamingSubscription`, `LearningSubscription`, `SubscriptionManager` | Subscription plans, inheritance, fee calculation, cancellation and polymorphism. |
 | [`pet_care_appointment_manager.py`](pet_care_appointment_manager.py) | `Pet`, `Appointment`, `PetCareManager` | Pet details, appointment booking, date and fee validation, cancellation and appointment search. |
-| [`home_service_booking_manager.py`](home_service_booking_manager.py) | `Service`, `Booking`, `BookingManager` | Add and remove services, book appointments, search bookings, change dates and time slots, update booking and payment status, and save records in a JSON file. |
+| [`home_service_booking_manager.py`](home_service_booking_manager.py) | `Service`, `Booking`, `BookingManager` | Manage services and prices, book and reschedule appointments, search bookings, check time slots, update booking and payment status, view booking lists and save records in JSON. |
 | [`parcel_delivery_tracking_tests.py`](parcel_delivery_tracking_tests.py) | `ParcelTests` | Unit tests for parcel charges, validation, delivery status and duplicate IDs. |
 
 ## Daily OOP Projects
@@ -85,62 +85,42 @@ Replace the filename with any exercise from the file guide below.
 
 **File:** [`home_service_booking_manager.py`](home_service_booking_manager.py)
 
-A Python program to manage home service bookings.
+A menu-based Python program for managing home services and customer appointments. It uses simple classes, functions, loops, conditions and a JSON file to keep records.
 
-**Features**
-- Show available services such as cleaning, AC servicing, plumbing and electrical work.
-- Add a new service, change its price or remove it.
-- Book a service with customer name, mobile number and address.
-- Choose a booking date and time slot.
-- Get a booking ID after booking.
-- Search using booking ID or mobile number.
-- Change the date and time of a booking.
+**Available Services**
+- Home cleaning
+- AC servicing
+- Plumbing
+- Electrician
+- Painting
+
+**What the Program Can Do**
+- View all available services.
+- Add a new service with its ID, name, price and duration.
+- Change a service price or remove a service that has no booking history.
+- Book an appointment using customer name, mobile number and address.
+- Select a date and an available time slot.
+- Create a booking ID for each new booking.
+- Prevent two active bookings for the same service, date and time.
+- Search for a booking by booking ID or mobile number.
+- View all bookings, active bookings, completed bookings and cancelled bookings.
+- Change the date or time of an active booking.
 - Mark a booking as completed or cancelled.
 - Mark payment as paid.
-- View all bookings and a booking summary.
-- Save records in a JSON file and load them when the program starts.
-- Check mobile number, date, price and other details before saving.
+- View total bookings, booking status counts, paid amount and pending amount.
+- Save services and bookings in `home_service_records.json` and load them the next time the program runs.
 
-**Python Topics:** classes, objects, methods, lists, dictionaries, loops, conditions, functions, JSON file handling and basic error handling.
+**Python Topics:** classes, objects, constructors, methods, dictionaries, loops, conditions, functions, input validation and JSON file handling.
 
-**How to Run**
-
-```bash
-py home_service_booking_manager.py
-```
-
-**Practice Challenge:** Add a customer option to view only their own bookings.
-
-### 12 December 2026 — Home Service Booking Manager
-
-**File:** [`home_service_booking_manager.py`](home_service_booking_manager.py)
-
-A small booking system for common home services, built with Python OOP.
-
-**Features**
-- Stores service names, prices and estimated duration.
-- Includes sample home cleaning, AC servicing and plumbing services.
-- Creates bookings with customer name, address and booking date.
-- Generates a unique booking ID for each booking.
-- Updates booking status to Booked, Completed or Cancelled.
-- Displays all bookings and a summary of booking statuses.
-- Calculates the total value of completed bookings.
-
-**OOP Concepts Practised:** classes, objects, constructors, encapsulation, properties, composition, validation, exception handling, date handling and `Decimal` calculations.
-
-**How to Run**
-
-```bash
-python home_service_booking_manager.py
-```
-
-On Windows:
+**How to Run on Windows**
 
 ```bash
 py home_service_booking_manager.py
 ```
 
-**Practice Challenge:** Add a search option to find bookings by customer name.
+**Data File:** The program creates `home_service_records.json` in the same folder to save its records. Keep this file if you want to use your saved bookings next time.
+
+**Practice Challenge:** Add a feature to update a customer's address after finding their booking.
 
 ### 10 December 2026 — Campus Lost and Found Manager
 
