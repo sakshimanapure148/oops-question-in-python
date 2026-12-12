@@ -76,9 +76,41 @@ Replace the filename with any exercise from the file guide below.
 | [`daily_expense_tracker.py`](daily_expense_tracker.py) | `Expense`, `ExpenseTracker` | Adding expenses, displaying expense details and calculating the total amount. |
 | [`subscription_manager.py`](subscription_manager.py) | `Subscription`, `StreamingSubscription`, `LearningSubscription`, `SubscriptionManager` | Subscription plans, inheritance, fee calculation, cancellation and polymorphism. |
 | [`pet_care_appointment_manager.py`](pet_care_appointment_manager.py) | `Pet`, `Appointment`, `PetCareManager` | Pet details, appointment booking, date and fee validation, cancellation and appointment search. |
+| [`home_service_booking_manager.py`](home_service_booking_manager.py) | `Service`, `Booking`, `BookingManager` | Home service booking, customer details, service pricing, booking status updates and summary reports. |
 | [`parcel_delivery_tracking_tests.py`](parcel_delivery_tracking_tests.py) | `ParcelTests` | Unit tests for parcel charges, validation, delivery status and duplicate IDs. |
 
 ## Daily OOP Projects
+
+### 12 December 2026 — Home Service Booking Manager
+
+**File:** [`home_service_booking_manager.py`](home_service_booking_manager.py)
+
+A small booking system for common home services, built with Python OOP.
+
+**Features**
+- Stores service names, prices and estimated duration.
+- Includes sample home cleaning, AC servicing and plumbing services.
+- Creates bookings with customer name, address and booking date.
+- Generates a unique booking ID for each booking.
+- Updates booking status to Booked, Completed or Cancelled.
+- Displays all bookings and a summary of booking statuses.
+- Calculates the total value of completed bookings.
+
+**OOP Concepts Practised:** classes, objects, constructors, encapsulation, properties, composition, validation, exception handling, date handling and `Decimal` calculations.
+
+**How to Run**
+
+```bash
+python home_service_booking_manager.py
+```
+
+On Windows:
+
+```bash
+py home_service_booking_manager.py
+```
+
+**Practice Challenge:** Add a search option to find bookings by customer name.
 
 ### 10 December 2026 — Campus Lost and Found Manager
 
