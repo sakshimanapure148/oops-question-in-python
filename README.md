@@ -76,10 +76,40 @@ Replace the filename with any exercise from the file guide below.
 | [`daily_expense_tracker.py`](daily_expense_tracker.py) | `Expense`, `ExpenseTracker` | Adding expenses, displaying expense details and calculating the total amount. |
 | [`subscription_manager.py`](subscription_manager.py) | `Subscription`, `StreamingSubscription`, `LearningSubscription`, `SubscriptionManager` | Subscription plans, inheritance, fee calculation, cancellation and polymorphism. |
 | [`pet_care_appointment_manager.py`](pet_care_appointment_manager.py) | `Pet`, `Appointment`, `PetCareManager` | Pet details, appointment booking, date and fee validation, cancellation and appointment search. |
-| [`home_service_booking_manager.py`](home_service_booking_manager.py) | `Service`, `Booking`, `BookingManager` | Home service booking, customer details, service pricing, booking status updates and summary reports. |
+| [`home_service_booking_manager.py`](home_service_booking_manager.py) | `Service`, `Booking`, `BookingManager` | Add and remove services, book appointments, search bookings, change dates and time slots, update booking and payment status, and save records in a JSON file. |
 | [`parcel_delivery_tracking_tests.py`](parcel_delivery_tracking_tests.py) | `ParcelTests` | Unit tests for parcel charges, validation, delivery status and duplicate IDs. |
 
 ## Daily OOP Projects
+
+### 12 December 2026 — Home Service Booking System
+
+**File:** [`home_service_booking_manager.py`](home_service_booking_manager.py)
+
+A Python program to manage home service bookings.
+
+**Features**
+- Show available services such as cleaning, AC servicing, plumbing and electrical work.
+- Add a new service, change its price or remove it.
+- Book a service with customer name, mobile number and address.
+- Choose a booking date and time slot.
+- Get a booking ID after booking.
+- Search using booking ID or mobile number.
+- Change the date and time of a booking.
+- Mark a booking as completed or cancelled.
+- Mark payment as paid.
+- View all bookings and a booking summary.
+- Save records in a JSON file and load them when the program starts.
+- Check mobile number, date, price and other details before saving.
+
+**Python Topics:** classes, objects, methods, lists, dictionaries, loops, conditions, functions, JSON file handling and basic error handling.
+
+**How to Run**
+
+```bash
+py home_service_booking_manager.py
+```
+
+**Practice Challenge:** Add a customer option to view only their own bookings.
 
 ### 12 December 2026 — Home Service Booking Manager
 
