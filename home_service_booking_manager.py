@@ -140,8 +140,8 @@ class BookingManager:
             return
 
         for booking in self.bookings.values():
-            if booking.service.service_id == service_id and booking.status == "Booked":
-                print("This service has an active booking. It cannot be removed.")
+            if booking.service.service_id == service_id:
+                print("This service is already used in a booking. It cannot be removed.")
                 return
 
         del self.services[service_id]
@@ -289,6 +289,9 @@ class BookingManager:
         booking.payment_status = "Paid"
         self.save_data()
         print("Payment marked as Paid.")
+
+    def show_cancelled_bookings(self):
+        self.show_bookings_by_status("Cancelled")
 
     def show_summary(self):
         total = len(self.bookings)
@@ -465,7 +468,8 @@ def show_menu():
     print("12. Booking Summary")
     print("13. Show Active Bookings")
     print("14. Show Completed Bookings")
-    print("15. Exit")
+    print("15. Show Cancelled Bookings")
+    print("16. Exit")
 
 
 def add_default_services(manager):
@@ -558,11 +562,14 @@ def run_program():
                 manager.show_bookings_by_status("Completed")
 
             elif choice == "15":
+                manager.show_cancelled_bookings()
+
+            elif choice == "16":
                 print("Thank you for using Home Service Booking.")
                 break
 
             else:
-                print("Please enter a number from 1 to 15.")
+                print("Please enter a number from 1 to 16.")
 
         except (ValueError, OSError) as error:
             print("Please check your input or saved file:", error)
