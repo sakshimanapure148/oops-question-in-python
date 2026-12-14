@@ -1,5 +1,5 @@
 import json
-from pathlib import Path
+import os
 
 
 class Equipment:
@@ -9,14 +9,15 @@ class Equipment:
         self.quantity = quantity
         self.available = quantity
 
-    def display(self):
-        print(
-            f"ID: {self.equipment_id} | Name: {self.name} | "
-            f"Total: {self.quantity} | Available: {self.available}"
-        )
+    def show_details(self):
+        print("ID:", self.equipment_id)
+        print("Name:", self.name)
+        print("Total quantity:", self.quantity)
+        print("Available quantity:", self.available)
+        print("------------------------")
 
 
-class IssueRecord:
+class Issue:
     def __init__(self, issue_id, equipment_id, student_name, quantity):
         self.issue_id = issue_id
         self.equipment_id = equipment_id
@@ -24,238 +25,247 @@ class IssueRecord:
         self.quantity = quantity
         self.status = "Issued"
 
-    def display(self):
-        print(
-            f"Issue ID: {self.issue_id} | Equipment ID: {self.equipment_id} | "
-            f"Student: {self.student_name} | Quantity: {self.quantity} | "
-            f"Status: {self.status}"
-        )
+    def show_details(self):
+        print("Issue ID:", self.issue_id)
+        print("Equipment ID:", self.equipment_id)
+        print("Student name:", self.student_name)
+        print("Quantity:", self.quantity)
+        print("Status:", self.status)
+        print("------------------------")
 
 
-class LabEquipmentManager:
-    def __init__(self, file_name="lab_equipment_records.json"):
-        self.file_name = Path(file_name)
+class Lab:
+    def __init__(self):
         self.equipment_list = []
         self.issue_list = []
-        self.load_records()
+        self.file_name = "lab_equipment_records.json"
+        self.load_data()
 
     def find_equipment(self, equipment_id):
-        for equipment in self.equipment_list:
-            if equipment.equipment_id == equipment_id:
-                return equipment
+        for item in self.equipment_list:
+            if item.equipment_id == equipment_id:
+                return item
         return None
 
-    def add_equipment(self, equipment_id, name, quantity):
-        if not equipment_id or not name.strip() or quantity <= 0:
-            print("Enter a valid ID, name and quantity.")
+    def add_equipment(self):
+        equipment_id = input("Enter equipment ID: ").strip()
+        name = input("Enter equipment name: ").strip()
+
+        try:
+            quantity = int(input("Enter quantity: "))
+        except ValueError:
+            print("Please enter a number.")
+            return
+
+        if equipment_id == "" or name == "" or quantity <= 0:
+            print("Please enter correct details.")
             return
 
         if self.find_equipment(equipment_id):
-            print("This equipment ID already exists.")
+            print("This ID is already used.")
             return
 
-        equipment = Equipment(equipment_id, name.strip(), quantity)
-        self.equipment_list.append(equipment)
-        self.save_records()
-        print("Equipment added successfully.")
+        item = Equipment(equipment_id, name, quantity)
+        self.equipment_list.append(item)
+        self.save_data()
+        print("Equipment added.")
 
     def show_equipment(self):
-        if not self.equipment_list:
-            print("No equipment found.")
+        if len(self.equipment_list) == 0:
+            print("No equipment added yet.")
             return
 
-        print("\n--- Lab Equipment ---")
-        for equipment in self.equipment_list:
-            equipment.display()
+        for item in self.equipment_list:
+            item.show_details()
 
-    def issue_equipment(self, issue_id, equipment_id, student_name, quantity):
-        equipment = self.find_equipment(equipment_id)
+    def issue_equipment(self):
+        issue_id = input("Enter issue ID: ").strip()
+        equipment_id = input("Enter equipment ID: ").strip()
+        student_name = input("Enter student name: ").strip()
 
-        if not equipment:
+        try:
+            quantity = int(input("Enter quantity to issue: "))
+        except ValueError:
+            print("Please enter a number.")
+            return
+
+        if issue_id == "" or student_name == "" or quantity <= 0:
+            print("Please enter correct details.")
+            return
+
+        for issue in self.issue_list:
+            if issue.issue_id == issue_id:
+                print("This issue ID is already used.")
+                return
+
+        item = self.find_equipment(equipment_id)
+
+        if item is None:
             print("Equipment not found.")
             return
 
-        if not student_name.strip() or quantity <= 0:
-            print("Enter a valid student name and quantity.")
+        if item.available < quantity:
+            print("Not enough items are available.")
             return
 
-        if equipment.available < quantity:
-            print("Not enough equipment is available.")
-            return
+        new_issue = Issue(issue_id, equipment_id, student_name, quantity)
+        self.issue_list.append(new_issue)
+        item.available = item.available - quantity
+        self.save_data()
+        print("Equipment issued.")
 
-        for record in self.issue_list:
-            if record.issue_id == issue_id:
-                print("This issue ID already exists.")
-                return
+    def return_equipment(self):
+        issue_id = input("Enter issue ID: ").strip()
 
-        record = IssueRecord(issue_id, equipment_id, student_name.strip(), quantity)
-        self.issue_list.append(record)
-        equipment.available -= quantity
-        self.save_records()
-        print("Equipment issued successfully.")
+        for issue in self.issue_list:
+            if issue.issue_id == issue_id and issue.status == "Issued":
+                item = self.find_equipment(issue.equipment_id)
 
-    def return_equipment(self, issue_id):
-        for record in self.issue_list:
-            if record.issue_id == issue_id and record.status == "Issued":
-                equipment = self.find_equipment(record.equipment_id)
-                if equipment:
-                    equipment.available += record.quantity
-                record.status = "Returned"
-                self.save_records()
-                print("Equipment returned successfully.")
+                if item is not None:
+                    item.available = item.available + issue.quantity
+
+                issue.status = "Returned"
+                self.save_data()
+                print("Equipment returned.")
                 return
 
         print("Active issue record not found.")
 
-    def search_issue(self, issue_id):
-        for record in self.issue_list:
-            if record.issue_id == issue_id:
-                record.display()
-                return
-        print("Issue record not found.")
+    def search_issue(self):
+        issue_id = input("Enter issue ID: ").strip()
 
-    def show_issues(self):
-        if not self.issue_list:
+        for issue in self.issue_list:
+            if issue.issue_id == issue_id:
+                issue.show_details()
+                return
+
+        print("Record not found.")
+
+    def show_all_issues(self):
+        if len(self.issue_list) == 0:
             print("No issue records found.")
             return
 
-        print("\n--- Issue Records ---")
-        for record in self.issue_list:
-            record.display()
+        for issue in self.issue_list:
+            issue.show_details()
 
     def show_summary(self):
-        total_items = sum(item.quantity for item in self.equipment_list)
-        available_items = sum(item.available for item in self.equipment_list)
-        issued_items = total_items - available_items
-        active_records = sum(
-            1 for record in self.issue_list if record.status == "Issued"
-        )
+        total = 0
+        available = 0
+        active_issues = 0
 
-        print("\n--- Lab Summary ---")
-        print("Different equipment:", len(self.equipment_list))
-        print("Total items:", total_items)
-        print("Available items:", available_items)
-        print("Issued items:", issued_items)
-        print("Active issue records:", active_records)
+        for item in self.equipment_list:
+            total = total + item.quantity
+            available = available + item.available
 
-    def save_records(self):
+        for issue in self.issue_list:
+            if issue.status == "Issued":
+                active_issues = active_issues + 1
+
+        print("\nLab Summary")
+        print("Equipment types:", len(self.equipment_list))
+        print("Total items:", total)
+        print("Available items:", available)
+        print("Issued items:", total - available)
+        print("Active issue records:", active_issues)
+
+    def save_data(self):
         data = {
-            "equipment": [
-                {
-                    "equipment_id": item.equipment_id,
-                    "name": item.name,
-                    "quantity": item.quantity,
-                    "available": item.available,
-                }
-                for item in self.equipment_list
-            ],
-            "issues": [
-                {
-                    "issue_id": item.issue_id,
-                    "equipment_id": item.equipment_id,
-                    "student_name": item.student_name,
-                    "quantity": item.quantity,
-                    "status": item.status,
-                }
-                for item in self.issue_list
-            ],
+            "equipment": [],
+            "issues": []
         }
 
-        with self.file_name.open("w", encoding="utf-8") as file:
+        for item in self.equipment_list:
+            equipment_data = {
+                "equipment_id": item.equipment_id,
+                "name": item.name,
+                "quantity": item.quantity,
+                "available": item.available
+            }
+            data["equipment"].append(equipment_data)
+
+        for issue in self.issue_list:
+            issue_data = {
+                "issue_id": issue.issue_id,
+                "equipment_id": issue.equipment_id,
+                "student_name": issue.student_name,
+                "quantity": issue.quantity,
+                "status": issue.status
+            }
+            data["issues"].append(issue_data)
+
+        with open(self.file_name, "w") as file:
             json.dump(data, file, indent=4)
 
-    def load_records(self):
-        if not self.file_name.exists():
+    def load_data(self):
+        if not os.path.exists(self.file_name):
             return
 
         try:
-            with self.file_name.open("r", encoding="utf-8") as file:
+            with open(self.file_name, "r") as file:
                 data = json.load(file)
 
-            for item in data.get("equipment", []):
+            for item in data["equipment"]:
                 equipment = Equipment(
-                    item["equipment_id"], item["name"], item["quantity"]
+                    item["equipment_id"],
+                    item["name"],
+                    item["quantity"]
                 )
                 equipment.available = item["available"]
                 self.equipment_list.append(equipment)
 
-            for item in data.get("issues", []):
-                record = IssueRecord(
+            for item in data["issues"]:
+                issue = Issue(
                     item["issue_id"],
                     item["equipment_id"],
                     item["student_name"],
-                    item["quantity"],
+                    item["quantity"]
                 )
-                record.status = item["status"]
-                self.issue_list.append(record)
+                issue.status = item["status"]
+                self.issue_list.append(issue)
 
-        except (json.JSONDecodeError, KeyError, TypeError):
-            print("Saved data could not be read. Starting with empty records.")
+        except (ValueError, KeyError, TypeError):
+            print("Could not read saved records.")
 
 
 def show_menu():
-    print("\n===== College Lab Equipment Manager =====")
+    print("\n===== College Lab Equipment =====")
     print("1. Add equipment")
-    print("2. View equipment")
+    print("2. Show equipment")
     print("3. Issue equipment")
     print("4. Return equipment")
-    print("5. Search issue record")
-    print("6. View all issue records")
-    print("7. View summary")
+    print("5. Search issue")
+    print("6. Show all issue records")
+    print("7. Show lab summary")
     print("8. Exit")
 
 
 def main():
-    manager = LabEquipmentManager()
+    lab = Lab()
 
     while True:
         show_menu()
-        choice = input("Enter your choice: ").strip()
+        choice = input("Choose an option: ").strip()
 
         if choice == "1":
-            equipment_id = input("Enter equipment ID: ").strip()
-            name = input("Enter equipment name: ")
-            try:
-                quantity = int(input("Enter total quantity: "))
-                manager.add_equipment(equipment_id, name, quantity)
-            except ValueError:
-                print("Quantity must be a whole number.")
-
+            lab.add_equipment()
         elif choice == "2":
-            manager.show_equipment()
-
+            lab.show_equipment()
         elif choice == "3":
-            issue_id = input("Enter issue ID: ").strip()
-            equipment_id = input("Enter equipment ID: ").strip()
-            student_name = input("Enter student name: ")
-            try:
-                quantity = int(input("Enter quantity to issue: "))
-                manager.issue_equipment(
-                    issue_id, equipment_id, student_name, quantity
-                )
-            except ValueError:
-                print("Quantity must be a whole number.")
-
+            lab.issue_equipment()
         elif choice == "4":
-            issue_id = input("Enter issue ID: ").strip()
-            manager.return_equipment(issue_id)
-
+            lab.return_equipment()
         elif choice == "5":
-            issue_id = input("Enter issue ID: ").strip()
-            manager.search_issue(issue_id)
-
+            lab.search_issue()
         elif choice == "6":
-            manager.show_issues()
-
+            lab.show_all_issues()
         elif choice == "7":
-            manager.show_summary()
-
+            lab.show_summary()
         elif choice == "8":
-            print("Lab records saved. Thank you!")
+            print("Thank you. Your records are saved.")
             break
-
         else:
-            print("Please select a valid option.")
+            print("Please choose a number from 1 to 8.")
 
 
 if __name__ == "__main__":
