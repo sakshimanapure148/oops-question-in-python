@@ -43,6 +43,7 @@ py college_lab_equipment_manager.py
 
 | File | Main classes | What you will practise |
 |---|---|---|
+| [`campus_event_volunteer_manager.py`](campus_event_volunteer_manager.py) | `Volunteer`, `EventShift`, `VolunteerManager` | Register volunteers, create event shifts, assign or remove volunteers, check capacity and save records in JSON. |
 | [`college_lab_equipment_manager.py`](college_lab_equipment_manager.py) | `Equipment`, `IssueRecord`, `LabEquipmentManager` | Add lab equipment, issue and return items, search records, view summaries and save data in JSON. |
 | [`home_service_booking_manager.py`](home_service_booking_manager.py) | `Service`, `Booking`, `BookingManager` | Manage services, appointments, time slots, booking status, payments and JSON records. |
 | [`campus_lost_and_found_manager.py`](campus_lost_and_found_manager.py) | `LostFoundItem`, `CampusLostAndFound` | Report, search, claim and close lost-and-found items with JSON storage. |
@@ -72,6 +73,35 @@ py college_lab_equipment_manager.py
 | [`pet_care_appointment_manager.py`](pet_care_appointment_manager.py) | `Pet`, `Appointment`, `PetCareManager` | Pet appointments, validation and rescheduling. |
 
 ## Daily OOP Projects
+
+### 16 December 2026 — Campus Event Volunteer Manager
+
+**File:** [`campus_event_volunteer_manager.py`](campus_event_volunteer_manager.py)
+
+A menu-based program to manage volunteers for college events. Register volunteers, create event shifts, assign people to shifts and keep the records saved in a JSON file.
+
+**Features**
+- Register volunteers with an ID, name and phone number.
+- Add event shifts with a time and volunteer limit.
+- Assign registered volunteers to shifts.
+- Prevent duplicate assignments and stop assignments when a shift is full.
+- Remove a volunteer from a shift.
+- View shift details and volunteer lists.
+- Save and load records using a JSON file.
+- Validate details and handle common file errors.
+
+**Concepts Practised:** classes, objects, constructors, encapsulation, methods, lists, dictionaries, validation, exception handling and JSON file handling.
+
+**Run on Windows**
+
+```bash
+py campus_event_volunteer_manager.py
+```
+
+**Data File:** The program creates `campus_event_volunteers.json` when records are saved.
+
+**Practice Challenge:** Add a feature to search for a volunteer by name.
+
 
 ### 14 December 2026 — College Lab Equipment Manager
 
