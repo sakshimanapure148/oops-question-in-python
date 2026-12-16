@@ -36,7 +36,7 @@ On Windows, use `py --version`.
 Run the latest project:
 
 ```bash
-py college_lab_equipment_manager.py
+py campus_event_volunteer_manager.py
 ```
 
 ## Complete File Guide
@@ -73,6 +73,22 @@ py college_lab_equipment_manager.py
 | [`pet_care_appointment_manager.py`](pet_care_appointment_manager.py) | `Pet`, `Appointment`, `PetCareManager` | Pet appointments, validation and rescheduling. |
 
 ## Daily OOP Projects
+
+### Latest Project — 16 December 2026
+
+**Campus Event Volunteer Manager**
+
+This project helps organise volunteers for college events. It keeps volunteer details, event shifts and shift assignments in one place.
+
+**Run the project:**
+
+```bash
+py campus_event_volunteer_manager.py
+```
+
+**Main work:** Register volunteers, add shifts, assign or remove volunteers, check shift capacity and save records in JSON format.
+
+---
 
 ### 16 December 2026 — Campus Event Volunteer Manager
 
