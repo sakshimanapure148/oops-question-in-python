@@ -43,7 +43,7 @@ py campus_event_volunteer_manager.py
 
 | File | Main classes | What you will practise |
 |---|---|---|
-| [`campus_event_volunteer_manager.py`](campus_event_volunteer_manager.py) | `Volunteer`, `EventShift`, `VolunteerManager` | Register volunteers, create event shifts, assign or remove volunteers, check capacity and save records in JSON. |
+| [`campus_event_volunteer_manager.py`](campus_event_volunteer_manager.py) | `Volunteer`, `EventShift`, `VolunteerManager` | Manage volunteer registration, work duties, shift assignments, attendance, discipline records and JSON storage. |
 | [`college_lab_equipment_manager.py`](college_lab_equipment_manager.py) | `Equipment`, `IssueRecord`, `LabEquipmentManager` | Add lab equipment, issue and return items, search records, view summaries and save data in JSON. |
 | [`home_service_booking_manager.py`](home_service_booking_manager.py) | `Service`, `Booking`, `BookingManager` | Manage services, appointments, time slots, booking status, payments and JSON records. |
 | [`campus_lost_and_found_manager.py`](campus_lost_and_found_manager.py) | `LostFoundItem`, `CampusLostAndFound` | Report, search, claim and close lost-and-found items with JSON storage. |
@@ -94,19 +94,21 @@ py campus_event_volunteer_manager.py
 
 **File:** [`campus_event_volunteer_manager.py`](campus_event_volunteer_manager.py)
 
-A menu-based program to manage volunteers for college events. Register volunteers, create event shifts, assign people to shifts and keep the records saved in a JSON file.
+A menu-based system for the complete management of college event volunteers. Organise volunteer work duties, shift assignments, attendance and discipline records from one menu.
 
 **Features**
-- Register volunteers with an ID, name and phone number.
-- Add event shifts with a time and volunteer limit.
-- Assign registered volunteers to shifts.
-- Prevent duplicate assignments and stop assignments when a shift is full.
-- Remove a volunteer from a shift.
-- View shift details and volunteer lists.
-- Save and load records using a JSON file.
-- Validate details and handle common file errors.
+- Register volunteers and maintain their contact details.
+- Add event shifts with time slots and volunteer limits.
+- Assign volunteers to event shifts and remove assignments when needed.
+- Manage volunteer work duties, such as registration desk, stage support and crowd guidance.
+- Mark attendance as Present, Absent or Late.
+- Maintain discipline notes and teamwork records for each volunteer.
+- View individual volunteer details and shift-wise work assignments.
+- Prevent duplicate assignments and check shift capacity.
+- Save and load volunteer, attendance and discipline records using JSON.
+- Validate entries and handle common file errors.
 
-**Concepts Practised:** classes, objects, constructors, encapsulation, methods, lists, dictionaries, validation, exception handling and JSON file handling.
+**Concepts Practised:** classes, objects, constructors, encapsulation, methods, lists, dictionaries, input validation, exception handling and JSON file handling.
 
 **Run on Windows**
 
