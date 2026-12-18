@@ -43,7 +43,7 @@ py campus_event_volunteer_manager.py
 
 | File | Main classes | What you will practise |
 |---|---|---|
-| [`campus_event_volunteer_manager.py`](campus_event_volunteer_manager.py) | `Volunteer`, `EventShift`, `VolunteerManager` | Manage volunteer registration, work duties, shift assignments, attendance, discipline records and JSON storage. |
+| [`library_book_borrowing_manager.py`](library_book_borrowing_manager.py) | `Book`, `BorrowRecord`, `Library` | Add and search books, borrow and return copies, view records and save library data in JSON. |\n| [`campus_event_volunteer_manager.py`](campus_event_volunteer_manager.py) | `Volunteer`, `EventShift`, `VolunteerManager` | Manage volunteer registration, work duties, shift assignments, attendance, discipline records and JSON storage. |
 | [`college_lab_equipment_manager.py`](college_lab_equipment_manager.py) | `Equipment`, `IssueRecord`, `LabEquipmentManager` | Add lab equipment, issue and return items, search records, view summaries and save data in JSON. |
 | [`home_service_booking_manager.py`](home_service_booking_manager.py) | `Service`, `Booking`, `BookingManager` | Manage services, appointments, time slots, booking status, payments and JSON records. |
 | [`campus_lost_and_found_manager.py`](campus_lost_and_found_manager.py) | `LostFoundItem`, `CampusLostAndFound` | Report, search, claim and close lost-and-found items with JSON storage. |
