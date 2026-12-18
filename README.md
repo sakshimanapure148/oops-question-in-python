@@ -82,19 +82,19 @@ py library_book_borrowing_manager.py
 A simple menu-based project for managing books in a library. It helps keep book details, available copies and member borrowing records organised.
 
 **Main Features**
-- Add new books with a unique book ID, title, author and number of copies.
-- View all books with total and available copy counts.
-- Search for books by title or author name.
-- Record a book borrowing with a member name and borrow record ID.
-- Check book availability before allowing a borrow.
-- Return a borrowed book and update its available copy count.
-- View all borrowing records and their current status.
-- Display a library summary with total, available and borrowed copies.
-- Prevent duplicate book IDs and borrow record IDs.
-- Save and load book details and borrowing records in a JSON file.
-- Check entered details and handle common file or data errors.
+- Add books with unique IDs and check for duplicate entries.
+- View book details, total copies, available copies and borrowed copies.
+- Search books by title or author.
+- Borrow books with a unique record ID and member name.
+- Check stock before confirming a borrowing.
+- Return books and update the available stock safely.
+- Add extra copies to an existing book.
+- View all borrowing records and search records by member name.
+- View a summary of books, copies, active borrowings and returned records.
+- Save data safely in JSON and load it when the program starts.
+- Validate saved records and handle common input and file errors.
 
-**OOP Concepts Practised:** classes, objects, constructors, instance methods, lists, loops, conditions, input validation, exception handling and working with objects together.
+**OOP Concepts Practised:** classes, objects, constructors, instance methods, lists, loops, conditions, input validation, exception handling, JSON file handling and working with objects together.
 
 **Run on Windows**
 
@@ -122,7 +122,7 @@ This project helps organise volunteers for college events. It keeps volunteer de
 py campus_event_volunteer_manager.py
 ```
 
-**Main work:** Register volunteers, add shifts, assign or remove volunteers, check shift capacity and save records in JSON format.
+**Main work:** Add and search books, borrow and return copies, update stock, view member records and save library data in JSON format.
 
 ---
 
