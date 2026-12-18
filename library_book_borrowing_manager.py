@@ -1,14 +1,15 @@
 import json
 import os
+import tempfile
 
 
 class Book:
-    def __init__(self, book_id, title, author, copies):
+    def __init__(self, book_id, title, author, copies, available=None):
         self.book_id = book_id
         self.title = title
         self.author = author
         self.copies = copies
-        self.available = copies
+        self.available = copies if available is None else available
 
     def show_details(self):
         print("\nBook ID:", self.book_id)
@@ -16,22 +17,23 @@ class Book:
         print("Author:", self.author)
         print("Total copies:", self.copies)
         print("Available copies:", self.available)
-        print("------------------------")
+        print("Borrowed copies:", self.copies - self.available)
+        print("-" * 35)
 
 
 class BorrowRecord:
-    def __init__(self, record_id, book_id, member_name):
+    def __init__(self, record_id, book_id, member_name, status="Borrowed"):
         self.record_id = record_id
         self.book_id = book_id
         self.member_name = member_name
-        self.status = "Borrowed"
+        self.status = status
 
     def show_details(self):
         print("\nRecord ID:", self.record_id)
         print("Book ID:", self.book_id)
         print("Member name:", self.member_name)
         print("Status:", self.status)
-        print("------------------------")
+        print("-" * 35)
 
 
 class Library:
@@ -43,8 +45,14 @@ class Library:
 
     def find_book(self, book_id):
         for book in self.books:
-            if book.book_id == book_id:
+            if book.book_id.lower() == book_id.lower():
                 return book
+        return None
+
+    def find_record(self, record_id):
+        for record in self.records:
+            if record.record_id.lower() == record_id.lower():
+                return record
         return None
 
     def add_book(self):
@@ -52,27 +60,64 @@ class Library:
         title = input("Enter book title: ").strip()
         author = input("Enter author name: ").strip()
 
-        try:
-            copies = int(input("Enter number of copies: "))
-        except ValueError:
-            print("Please enter a valid number.")
-            return
-
-        if not book_id or not title or not author or copies <= 0:
-            print("Please enter correct book details.")
+        if not book_id or not title or not author:
+            print("Book ID, title and author are required.")
             return
 
         if self.find_book(book_id):
             print("This book ID already exists.")
             return
 
-        self.books.append(Book(book_id, title, author, copies))
-        self.save_data()
-        print("Book added to the library.")
+        try:
+            copies = int(input("Enter number of copies: "))
+            if copies <= 0:
+                print("Copies must be greater than zero.")
+                return
+        except ValueError:
+            print("Enter a valid whole number.")
+            return
+
+        book = Book(book_id, title, author, copies)
+        self.books.append(book)
+
+        if self.save_data():
+            print("Book added successfully.")
+        else:
+            self.books.remove(book)
+            print("Book could not be saved. Please try again.")
+
+    def update_stock(self):
+        book_id = input("Enter book ID: ").strip()
+        book = self.find_book(book_id)
+
+        if book is None:
+            print("Book not found.")
+            return
+
+        try:
+            extra_copies = int(input("Enter number of copies to add: "))
+            if extra_copies <= 0:
+                print("Enter a number greater than zero.")
+                return
+        except ValueError:
+            print("Enter a valid whole number.")
+            return
+
+        old_total = book.copies
+        old_available = book.available
+        book.copies += extra_copies
+        book.available += extra_copies
+
+        if self.save_data():
+            print("Book stock updated successfully.")
+        else:
+            book.copies = old_total
+            book.available = old_available
+            print("Stock update could not be saved.")
 
     def show_books(self):
         if not self.books:
-            print("No books are available in the library.")
+            print("No books are available.")
             return
 
         for book in self.books:
@@ -82,17 +127,21 @@ class Library:
         search_text = input("Enter book title or author: ").strip().lower()
 
         if not search_text:
-            print("Please enter a title or author name.")
+            print("Enter a title or author name.")
             return
 
-        found = False
-        for book in self.books:
-            if search_text in book.title.lower() or search_text in book.author.lower():
-                book.show_details()
-                found = True
+        matches = [
+            book for book in self.books
+            if search_text in book.title.lower()
+            or search_text in book.author.lower()
+        ]
 
-        if not found:
+        if not matches:
             print("No matching book found.")
+            return
+
+        for book in matches:
+            book.show_details()
 
     def borrow_book(self):
         record_id = input("Enter borrow record ID: ").strip()
@@ -103,10 +152,9 @@ class Library:
             print("Please fill in all details.")
             return
 
-        for record in self.records:
-            if record.record_id == record_id:
-                print("This record ID is already used.")
-                return
+        if self.find_record(record_id):
+            print("This borrow record ID is already used.")
+            return
 
         book = self.find_book(book_id)
 
@@ -114,52 +162,83 @@ class Library:
             print("Book not found.")
             return
 
-        if book.available <= 0:
+        if book.available == 0:
             print("No copies are currently available.")
             return
 
+        record = BorrowRecord(record_id, book.book_id, member_name)
         book.available -= 1
-        self.records.append(BorrowRecord(record_id, book_id, member_name))
-        self.save_data()
-        print("Book borrowed successfully.")
+        self.records.append(record)
+
+        if self.save_data():
+            print("Book borrowed successfully.")
+        else:
+            book.available += 1
+            self.records.remove(record)
+            print("Borrowing could not be saved.")
 
     def return_book(self):
         record_id = input("Enter borrow record ID: ").strip()
+        record = self.find_record(record_id)
 
-        for record in self.records:
-            if record.record_id == record_id and record.status == "Borrowed":
-                book = self.find_book(record.book_id)
+        if record is None or record.status != "Borrowed":
+            print("Active borrow record not found.")
+            return
 
-                if book is not None:
-                    book.available += 1
+        book = self.find_book(record.book_id)
 
-                record.status = "Returned"
-                self.save_data()
-                print("Book returned successfully.")
-                return
+        if book is None:
+            print("The book linked to this record is missing.")
+            return
 
-        print("Active borrow record not found.")
+        if book.available >= book.copies:
+            print("Book stock is already at its full count. Check saved records.")
+            return
+
+        old_status = record.status
+        book.available += 1
+        record.status = "Returned"
+
+        if self.save_data():
+            print("Book returned successfully.")
+        else:
+            book.available -= 1
+            record.status = old_status
+            print("Return could not be saved.")
 
     def show_records(self):
         if not self.records:
-            print("No borrow records found.")
+            print("No borrowing records found.")
             return
 
         for record in self.records:
             record.show_details()
 
+    def show_member_records(self):
+        member_name = input("Enter member name: ").strip().lower()
+
+        if not member_name:
+            print("Enter a member name.")
+            return
+
+        matches = [
+            record for record in self.records
+            if member_name in record.member_name.lower()
+        ]
+
+        if not matches:
+            print("No records found for this member.")
+            return
+
+        for record in matches:
+            record.show_details()
+
     def show_summary(self):
-        total_copies = 0
-        available_copies = 0
-        active_records = 0
-
-        for book in self.books:
-            total_copies += book.copies
-            available_copies += book.available
-
-        for record in self.records:
-            if record.status == "Borrowed":
-                active_records += 1
+        total_copies = sum(book.copies for book in self.books)
+        available_copies = sum(book.available for book in self.books)
+        active_records = sum(
+            1 for record in self.records if record.status == "Borrowed"
+        )
 
         print("\n===== Library Summary =====")
         print("Book titles:", len(self.books))
@@ -167,73 +246,143 @@ class Library:
         print("Available copies:", available_copies)
         print("Borrowed copies:", total_copies - available_copies)
         print("Active borrow records:", active_records)
+        print("Returned records:", len(self.records) - active_records)
 
     def save_data(self):
-        data = {"books": [], "records": []}
+        data = {
+            "books": [
+                {
+                    "book_id": book.book_id,
+                    "title": book.title,
+                    "author": book.author,
+                    "copies": book.copies,
+                    "available": book.available
+                }
+                for book in self.books
+            ],
+            "records": [
+                {
+                    "record_id": record.record_id,
+                    "book_id": record.book_id,
+                    "member_name": record.member_name,
+                    "status": record.status
+                }
+                for record in self.records
+            ]
+        }
 
-        for book in self.books:
-            data["books"].append({
-                "book_id": book.book_id,
-                "title": book.title,
-                "author": book.author,
-                "copies": book.copies,
-                "available": book.available
-            })
+        temp_name = None
 
-        for record in self.records:
-            data["records"].append({
-                "record_id": record.record_id,
-                "book_id": record.book_id,
-                "member_name": record.member_name,
-                "status": record.status
-            })
+        try:
+            folder = os.path.dirname(os.path.abspath(self.file_name))
 
-        with open(self.file_name, "w") as file:
-            json.dump(data, file, indent=4)
+            with tempfile.NamedTemporaryFile(
+                mode="w",
+                encoding="utf-8",
+                dir=folder,
+                delete=False
+            ) as file:
+                json.dump(data, file, indent=4)
+                temp_name = file.name
+
+            os.replace(temp_name, self.file_name)
+            return True
+
+        except (OSError, TypeError, ValueError) as error:
+            print("Could not save library data:", error)
+
+            if temp_name and os.path.exists(temp_name):
+                os.remove(temp_name)
+
+            return False
 
     def load_data(self):
         if not os.path.exists(self.file_name):
             return
 
         try:
-            with open(self.file_name, "r") as file:
+            with open(self.file_name, "r", encoding="utf-8") as file:
                 data = json.load(file)
 
-            for item in data.get("books", []):
-                book = Book(
-                    item["book_id"],
-                    item["title"],
-                    item["author"],
-                    item["copies"]
-                )
-                book.available = item["available"]
-                self.books.append(book)
+            if not isinstance(data, dict):
+                raise ValueError("Invalid data format.")
 
-            for item in data.get("records", []):
-                record = BorrowRecord(
-                    item["record_id"],
-                    item["book_id"],
-                    item["member_name"]
-                )
-                record.status = item["status"]
-                self.records.append(record)
+            saved_books = data.get("books", [])
+            saved_records = data.get("records", [])
 
-        except (ValueError, KeyError, TypeError):
-            print("Saved library records could not be loaded.")
-        except OSError:
-            print("Could not open the library data file.")
+            if not isinstance(saved_books, list) or not isinstance(saved_records, list):
+                raise ValueError("Book or record data must be a list.")
+
+            loaded_books = []
+            loaded_records = []
+            book_ids = set()
+            record_ids = set()
+
+            for item in saved_books:
+                book_id = str(item["book_id"]).strip()
+                title = str(item["title"]).strip()
+                author = str(item["author"]).strip()
+                copies = int(item["copies"])
+                available = int(item["available"])
+
+                if not book_id or not title or not author:
+                    raise ValueError("A book has missing details.")
+
+                if book_id.lower() in book_ids:
+                    raise ValueError("Duplicate book ID found.")
+
+                if copies <= 0 or available < 0 or available > copies:
+                    raise ValueError("Invalid book copy count.")
+
+                book_ids.add(book_id.lower())
+                loaded_books.append(
+                    Book(book_id, title, author, copies, available)
+                )
+
+            for item in saved_records:
+                record_id = str(item["record_id"]).strip()
+                book_id = str(item["book_id"]).strip()
+                member_name = str(item["member_name"]).strip()
+                status = item["status"]
+
+                if not record_id or not member_name:
+                    raise ValueError("A borrowing record has missing details.")
+
+                if record_id.lower() in record_ids:
+                    raise ValueError("Duplicate borrow record ID found.")
+
+                if status not in ("Borrowed", "Returned"):
+                    raise ValueError("Invalid borrowing status.")
+
+                if book_id.lower() not in book_ids:
+                    raise ValueError("A borrowing record refers to a missing book.")
+
+                record_ids.add(record_id.lower())
+                loaded_records.append(
+                    BorrowRecord(record_id, book_id, member_name, status)
+                )
+
+            self.books = loaded_books
+            self.records = loaded_records
+
+        except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as error:
+            print("Saved library data could not be loaded:", error)
+            print("Please check the library_book_records.json file.")
 
 
 def show_menu():
-    print("\n===== Library Book Manager =====")
-    print("1. Add book")
+    print("\n========== LIBRARY BOOK MANAGER ==========")
+    print("1. Add new book")
     print("2. View all books")
     print("3. Search book")
-    print("4. Borrow book")
-    print("5. Return book")
-    print("6. View borrow records")
-    print("7. Library summary")
-    print("8. Exit")
+    print("4. Borrow a book")
+    print("5. Return a book")
+    print("6. View all borrowing records")
+    print("7. View library summary")
+    print("8. Add more copies to a book")
+    print("9. Search member borrowing records")
+    print("10. Exit")
+    print("=" * 42)
 
 
 def main():
@@ -241,7 +390,7 @@ def main():
 
     while True:
         show_menu()
-        choice = input("Choose an option: ").strip()
+        choice = input("Choose an option (1-10): ").strip()
 
         if choice == "1":
             library.add_book()
@@ -258,10 +407,14 @@ def main():
         elif choice == "7":
             library.show_summary()
         elif choice == "8":
-            print("Library records are saved. Goodbye!")
+            library.update_stock()
+        elif choice == "9":
+            library.show_member_records()
+        elif choice == "10":
+            print("Library data is saved. Thank you!")
             break
         else:
-            print("Please choose a number from 1 to 8.")
+            print("Invalid choice. Please select a number from 1 to 10.")
 
 
 if __name__ == "__main__":
