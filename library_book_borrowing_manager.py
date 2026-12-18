@@ -61,20 +61,20 @@ class Library:
         author = input("Enter author name: ").strip()
 
         if not book_id or not title or not author:
-            print("Book ID, title and author are required.")
+            print("Please enter book ID, title and author.")
             return
 
         if self.find_book(book_id):
-            print("This book ID already exists.")
+            print("This book ID is already in use.")
             return
 
         try:
             copies = int(input("Enter number of copies: "))
             if copies <= 0:
-                print("Copies must be greater than zero.")
+                print("Enter at least 1 copy.")
                 return
         except ValueError:
-            print("Enter a valid whole number.")
+            print("Please enter a number.")
             return
 
         book = Book(book_id, title, author, copies)
@@ -84,7 +84,7 @@ class Library:
             print("Book added successfully.")
         else:
             self.books.remove(book)
-            print("Book could not be saved. Please try again.")
+            print("Book was not saved. Try again.")
 
     def update_stock(self):
         book_id = input("Enter book ID: ").strip()
@@ -100,7 +100,7 @@ class Library:
                 print("Enter a number greater than zero.")
                 return
         except ValueError:
-            print("Enter a valid whole number.")
+            print("Please enter a number.")
             return
 
         old_total = book.copies
@@ -109,15 +109,15 @@ class Library:
         book.available += extra_copies
 
         if self.save_data():
-            print("Book stock updated successfully.")
+            print("Book copies updated.")
         else:
             book.copies = old_total
             book.available = old_available
-            print("Stock update could not be saved.")
+            print("Book copies were not saved.")
 
     def show_books(self):
         if not self.books:
-            print("No books are available.")
+            print("No books found.")
             return
 
         for book in self.books:
@@ -127,7 +127,7 @@ class Library:
         search_text = input("Enter book title or author: ").strip().lower()
 
         if not search_text:
-            print("Enter a title or author name.")
+            print("Please enter a book title or author.")
             return
 
         matches = [
@@ -137,23 +137,23 @@ class Library:
         ]
 
         if not matches:
-            print("No matching book found.")
+            print("Book not found.")
             return
 
         for book in matches:
             book.show_details()
 
     def borrow_book(self):
-        record_id = input("Enter borrow record ID: ").strip()
+        record_id = input("Enter record ID: ").strip()
         book_id = input("Enter book ID: ").strip()
         member_name = input("Enter member name: ").strip()
 
         if not record_id or not book_id or not member_name:
-            print("Please fill in all details.")
+            print("Please enter all details.")
             return
 
         if self.find_record(record_id):
-            print("This borrow record ID is already used.")
+            print("This record ID is already in use.")
             return
 
         book = self.find_book(book_id)
@@ -163,7 +163,7 @@ class Library:
             return
 
         if book.available == 0:
-            print("No copies are currently available.")
+            print("No copies left.")
             return
 
         record = BorrowRecord(record_id, book.book_id, member_name)
@@ -175,24 +175,24 @@ class Library:
         else:
             book.available += 1
             self.records.remove(record)
-            print("Borrowing could not be saved.")
+            print("Book borrow was not saved.")
 
     def return_book(self):
-        record_id = input("Enter borrow record ID: ").strip()
+        record_id = input("Enter record ID: ").strip()
         record = self.find_record(record_id)
 
         if record is None or record.status != "Borrowed":
-            print("Active borrow record not found.")
+            print("Borrow record not found or book already returned.")
             return
 
         book = self.find_book(record.book_id)
 
         if book is None:
-            print("The book linked to this record is missing.")
+            print("Book for this record was not found.")
             return
 
         if book.available >= book.copies:
-            print("Book stock is already at its full count. Check saved records.")
+            print("All copies are already available. Please check the records.")
             return
 
         old_status = record.status
@@ -204,11 +204,11 @@ class Library:
         else:
             book.available -= 1
             record.status = old_status
-            print("Return could not be saved.")
+            print("Book return was not saved.")
 
     def show_records(self):
         if not self.records:
-            print("No borrowing records found.")
+            print("No borrow records found.")
             return
 
         for record in self.records:
@@ -227,7 +227,7 @@ class Library:
         ]
 
         if not matches:
-            print("No records found for this member.")
+            print("No records found for this name.")
             return
 
         for record in matches:
@@ -240,13 +240,13 @@ class Library:
             1 for record in self.records if record.status == "Borrowed"
         )
 
-        print("\n===== Library Summary =====")
-        print("Book titles:", len(self.books))
+        print("\n===== Library Details =====")
+        print("Different books:", len(self.books))
         print("Total copies:", total_copies)
         print("Available copies:", available_copies)
         print("Borrowed copies:", total_copies - available_copies)
-        print("Active borrow records:", active_records)
-        print("Returned records:", len(self.records) - active_records)
+        print("Books currently borrowed:", active_records)
+        print("Books returned:", len(self.records) - active_records)
 
     def save_data(self):
         data = {
@@ -289,7 +289,7 @@ class Library:
             return True
 
         except (OSError, TypeError, ValueError) as error:
-            print("Could not save library data:", error)
+            print("Save error:", error)
 
             if temp_name and os.path.exists(temp_name):
                 os.remove(temp_name)
@@ -305,13 +305,13 @@ class Library:
                 data = json.load(file)
 
             if not isinstance(data, dict):
-                raise ValueError("Invalid data format.")
+                raise ValueError("Saved data is not correct.")
 
             saved_books = data.get("books", [])
             saved_records = data.get("records", [])
 
             if not isinstance(saved_books, list) or not isinstance(saved_records, list):
-                raise ValueError("Book or record data must be a list.")
+                raise ValueError("Book and record details are not correct.")
 
             loaded_books = []
             loaded_records = []
@@ -326,13 +326,13 @@ class Library:
                 available = int(item["available"])
 
                 if not book_id or not title or not author:
-                    raise ValueError("A book has missing details.")
+                    raise ValueError("Some book details are missing.")
 
                 if book_id.lower() in book_ids:
-                    raise ValueError("Duplicate book ID found.")
+                    raise ValueError("Same book ID found more than once.")
 
                 if copies <= 0 or available < 0 or available > copies:
-                    raise ValueError("Invalid book copy count.")
+                    raise ValueError("Book copy number is not correct.")
 
                 book_ids.add(book_id.lower())
                 loaded_books.append(
@@ -346,16 +346,16 @@ class Library:
                 status = item["status"]
 
                 if not record_id or not member_name:
-                    raise ValueError("A borrowing record has missing details.")
+                    raise ValueError("Some borrow details are missing.")
 
                 if record_id.lower() in record_ids:
-                    raise ValueError("Duplicate borrow record ID found.")
+                    raise ValueError("Same record ID found more than once.")
 
                 if status not in ("Borrowed", "Returned"):
-                    raise ValueError("Invalid borrowing status.")
+                    raise ValueError("Borrow status is not correct.")
 
                 if book_id.lower() not in book_ids:
-                    raise ValueError("A borrowing record refers to a missing book.")
+                    raise ValueError("A record has a book ID that does not exist.")
 
                 record_ids.add(record_id.lower())
                 loaded_records.append(
@@ -366,7 +366,7 @@ class Library:
             self.records = loaded_records
 
         except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError) as error:
-            print("Saved library data could not be loaded:", error)
+            print("Could not open saved data:", error)
             print("Please check the library_book_records.json file.")
 
 
@@ -377,10 +377,10 @@ def show_menu():
     print("3. Search book")
     print("4. Borrow a book")
     print("5. Return a book")
-    print("6. View all borrowing records")
-    print("7. View library summary")
+    print("6. View all borrow records")
+    print("7. View library details")
     print("8. Add more copies to a book")
-    print("9. Search member borrowing records")
+    print("9. Search member records")
     print("10. Exit")
     print("=" * 42)
 
@@ -390,7 +390,7 @@ def main():
 
     while True:
         show_menu()
-        choice = input("Choose an option (1-10): ").strip()
+        choice = input("Choose a number (1-10): ").strip()
 
         if choice == "1":
             library.add_book()
@@ -414,7 +414,7 @@ def main():
             print("Library data is saved. Thank you!")
             break
         else:
-            print("Invalid choice. Please select a number from 1 to 10.")
+            print("Wrong choice. Please enter a number from 1 to 10.")
 
 
 if __name__ == "__main__":
