@@ -36,14 +36,15 @@ On Windows, use `py --version`.
 Run the latest project:
 
 ```bash
-py campus_event_volunteer_manager.py
+py library_book_borrowing_manager.py
 ```
 
 ## Complete File Guide
 
 | File | Main classes | What you will practise |
 |---|---|---|
-| [`library_book_borrowing_manager.py`](library_book_borrowing_manager.py) | `Book`, `BorrowRecord`, `Library` | Add and search books, borrow and return copies, view records and save library data in JSON. |\n| [`campus_event_volunteer_manager.py`](campus_event_volunteer_manager.py) | `Volunteer`, `EventShift`, `VolunteerManager` | Manage volunteer registration, work duties, shift assignments, attendance, discipline records and JSON storage. |
+| [`library_book_borrowing_manager.py`](library_book_borrowing_manager.py) | `Book`, `BorrowRecord`, `Library` | Add and search books, borrow and return copies, view records and save library data in JSON. |
+| [`campus_event_volunteer_manager.py`](campus_event_volunteer_manager.py) | `Volunteer`, `EventShift`, `VolunteerManager` | Manage volunteer registration, work duties, shift assignments, attendance, discipline records and JSON storage. |
 | [`college_lab_equipment_manager.py`](college_lab_equipment_manager.py) | `Equipment`, `IssueRecord`, `LabEquipmentManager` | Add lab equipment, issue and return items, search records, view summaries and save data in JSON. |
 | [`home_service_booking_manager.py`](home_service_booking_manager.py) | `Service`, `Booking`, `BookingManager` | Manage services, appointments, time slots, booking status, payments and JSON records. |
 | [`campus_lost_and_found_manager.py`](campus_lost_and_found_manager.py) | `LostFoundItem`, `CampusLostAndFound` | Report, search, claim and close lost-and-found items with JSON storage. |
@@ -71,6 +72,41 @@ py campus_event_volunteer_manager.py
 | [`daily_expense_tracker.py`](daily_expense_tracker.py) | `Expense`, `ExpenseTracker` | Expense records and total calculation. |
 | [`subscription_manager.py`](subscription_manager.py) | `Subscription`, `StreamingSubscription`, `LearningSubscription`, `SubscriptionManager` | Plans, inheritance, cancellation and polymorphism. |
 | [`pet_care_appointment_manager.py`](pet_care_appointment_manager.py) | `Pet`, `Appointment`, `PetCareManager` | Pet appointments, validation and rescheduling. |
+
+## Latest Project — 18 December 2026
+
+### Library Book Borrowing Manager
+
+**File:** [`library_book_borrowing_manager.py`](library_book_borrowing_manager.py)
+
+A simple menu-based project for managing books in a library. It helps keep book details, available copies and member borrowing records organised.
+
+**Main Features**
+- Add new books with a unique book ID, title, author and number of copies.
+- View all books with total and available copy counts.
+- Search for books by title or author name.
+- Record a book borrowing with a member name and borrow record ID.
+- Check book availability before allowing a borrow.
+- Return a borrowed book and update its available copy count.
+- View all borrowing records and their current status.
+- Display a library summary with total, available and borrowed copies.
+- Prevent duplicate book IDs and borrow record IDs.
+- Save and load book details and borrowing records in a JSON file.
+- Check entered details and handle common file or data errors.
+
+**OOP Concepts Practised:** classes, objects, constructors, instance methods, lists, loops, conditions, input validation, exception handling and working with objects together.
+
+**Run on Windows**
+
+```bash
+py library_book_borrowing_manager.py
+```
+
+**Data File:** The program creates `library_book_records.json` in the same folder to store book and borrowing information.
+
+**Practice Challenge:** Add a feature to update a book's title or author.
+
+---
 
 ## Daily OOP Projects
 
