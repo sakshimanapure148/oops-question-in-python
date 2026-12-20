@@ -36,10 +36,12 @@ On Windows, use `py --version`.
 Run the latest project:
 
 ```bash
-py library_book_borrowing_manager.py
+py college_canteen_order_manager.py
 ```
 
 ## Complete File Guide
+
+| [`college_canteen_order_manager.py`](college_canteen_order_manager.py) | `MenuItem`, `FoodOrder`, `CanteenManager` | Manage food menu, order tokens, stock, order status, cancellations and canteen sales. |
 
 | File | Main classes | What you will practise |
 |---|---|---|
@@ -73,7 +75,41 @@ py library_book_borrowing_manager.py
 | [`subscription_manager.py`](subscription_manager.py) | `Subscription`, `StreamingSubscription`, `LearningSubscription`, `SubscriptionManager` | Plans, inheritance, cancellation and polymorphism. |
 | [`pet_care_appointment_manager.py`](pet_care_appointment_manager.py) | `Pet`, `Appointment`, `PetCareManager` | Pet appointments, validation and rescheduling. |
 
-## Latest Project — 18 December 2026
+## Latest Project — 20 December 2026
+
+### College Canteen Order Manager
+
+**File:** [`college_canteen_order_manager.py`](college_canteen_order_manager.py)
+
+A menu-based project to manage food items and customer orders in a college canteen.
+
+**Main Features**
+- Add food items with price and available stock.
+- Place orders and generate a unique token number.
+- Check stock before confirming an order.
+- Search orders by token and view all orders.
+- Update order status from Pending to Preparing, Ready and Collected.
+- Cancel pending orders and return food items to stock.
+- View sales from collected orders.
+- Save and load menu and order records using JSON.
+
+**OOP Concepts Practised:** classes, objects, constructors, methods, lists, dictionaries, validation and JSON file handling.
+
+**Run on Windows**
+
+```bash
+py college_canteen_order_manager.py
+```
+
+**Data File:** The program creates `canteen_orders.json` in the same folder.
+
+**Project Guide:** [`README_college_canteen_order_manager.md`](README_college_canteen_order_manager.md)
+
+**Practice Challenge:** Add a feature to search food items by name and show only items that are in stock.
+
+---
+
+## Previous Project — 18 December 2026
 
 ### Library Book Borrowing Manager
 
