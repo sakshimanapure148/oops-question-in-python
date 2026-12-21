@@ -75,6 +75,40 @@ py college_canteen_order_manager.py
 | [`subscription_manager.py`](subscription_manager.py) | `Subscription`, `StreamingSubscription`, `LearningSubscription`, `SubscriptionManager` | Plans, inheritance, cancellation and polymorphism. |
 | [`pet_care_appointment_manager.py`](pet_care_appointment_manager.py) | `Pet`, `Appointment`, `PetCareManager` | Pet appointments, validation and rescheduling. |
 
+## Latest Project — 21 December 2026
+
+### Internship Application Tracker
+
+**File:** [`internship_application_tracker.py`](internship_application_tracker.py)
+
+A simple menu-based project to keep track of internship and job applications in one place.
+
+**Main Features**
+- Add company name, job role, location and applied date.
+- Give every application a unique tracking ID.
+- View all saved applications in a clear table.
+- Search applications by company name.
+- Update application status: Applied, Assessment, Interview, Selected or Rejected.
+- Save interview dates and follow-up notes.
+- View a count of applications under each status.
+- Save and load records using a JSON file.
+
+**OOP Concepts Practised:** classes, objects, constructors, class attributes, instance methods, lists, searching, input validation, exception handling and JSON file handling.
+
+**Run on Windows**
+
+```bash
+py internship_application_tracker.py
+```
+
+**Data File:** The program creates `internship_applications.json` in the same folder.
+
+**Project Guide:** The main features and run command are listed above.
+
+**Practice Challenge:** Add a reminder option to show applications that need a follow-up.
+
+---
+
 ## Latest Project — 20 December 2026
 
 ### College Canteen Order Manager
