@@ -95,13 +95,15 @@ This menu-based program keeps internship and job applications organised in one p
 - View all saved applications.
 - Search applications by company name.
 - Update status: Applied, Assessment, Interview, Selected or Rejected.
-- Save an interview date and follow-up note.
+- Save an interview date, follow-up date and notes.
+- View reminders for follow-ups due today or overdue.
+- Search by company name or job role.
 - View the number of applications under each status.
 - Save and load records using a JSON file.
 
 ### OOP and Python Practice
 
-Classes, objects, constructors, class attributes, instance methods, lists, input validation, exception handling and JSON file handling.
+Classes, objects, constructors, class attributes, instance methods, lists, searching, date validation, exception handling and JSON file handling.
 
 ### Run the project
 
@@ -111,7 +113,7 @@ py internship_application_tracker.py
 
 The program creates `internship_applications.json` in the same folder to store application records.
 
-**Practice idea:** Add a reminder that displays applications needing a follow-up.
+**Reminder:** Add a follow-up date while updating an application. Use option 5 to check follow-ups that are due today or overdue.
 
 ## Other Project Notes
 
