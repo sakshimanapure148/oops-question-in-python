@@ -1,55 +1,67 @@
 # Personal Reading Challenge Tracker
 
-A simple Python project to add books, record daily reading progress, and check how much of a reading goal is complete.
+A menu-based Python program to manage a personal book list and keep track of reading progress. Add books, record the pages you read, and view a summary of your reading activity.
 
-## Features
+## What This Program Can Do
 
-- Add a book with its total number of pages.
-- Update the number of pages read.
-- View all books in the reading list.
-- Check completed and in-progress books.
-- See total pages read in one summary.
-- Prevent empty titles, duplicate books, and invalid page values.
+- Add a book by entering its title and total page count.
+- Stop empty book titles and page counts that are zero or less.
+- Prevent the same book from being added more than once (case-insensitive title check).
+- Display all books with their current page counts.
+- Update the pages read for a selected book.
+- Prevent page updates that are zero, negative, or greater than the book's remaining pages.
+- Show a summary of books added, books completed, books in progress, and total pages read.
+- Handle non-numeric menu inputs and page values.
 
-## OOP Concepts Used
+## Python Concepts Used
 
-- **Class and Object:** `Book` and `ReadingChallenge` are used to organise the program.
-- **Constructor:** `__init__()` sets up each book and the reading list.
-- **Instance Methods:** Methods add books, update progress, and display details.
-- **Encapsulation:** Each book keeps its own page count and updates it through a method.
+- **Classes and Objects:** The `Book` class stores information about one book. The `ReadingChallenge` class manages the list of books.
+- **Constructor (`__init__`):** Sets the starting values for a book and for the reading challenge.
+- **Instance Methods:** Methods such as `add_book()`, `update_progress()`, `show_books()`, and `show_summary()` perform the program's tasks.
+- **Lists and Loops:** Store books and go through them when displaying the list or calculating the summary.
+- **条件als and Exception Handling:** Validate user choices and handle values that cannot be converted to numbers.
 
 ## How to Run
 
-1. Make sure Python 3 is installed.
-2. Open a terminal in the project folder.
-3. Run:
+1. Install Python 3.
+2. Download or clone this repository.
+3. Open a terminal in the folder containing the file.
+4. Run:
 
 ```bash
 python personal_reading_challenge_tracker.py
 ```
 
-## Menu
+## Menu Options
 
-1. Add a book
-2. Update reading progress
-3. View all books
-4. View challenge summary
-5. Exit
+| Option | Action |
+| --- | --- |
+| 1 | Add a book |
+| 2 | Update reading progress |
+| 3 | View all books |
+| 4 | View the reading summary |
+| 5 | Exit the program |
 
 ## Example
 
-If a book has 200 pages and you read 30 pages, the tracker shows:
+Suppose you add a book with 200 pages and record that you have read 30 pages. The reading list will show:
 
 ```text
-Pages read: 30/200
-Progress: 15.0%
-Pages remaining: 170
-Status: In progress
+Book Title (30/200 pages)
 ```
 
-## Project Files
+The summary will include the total pages read:
 
-- `personal_reading_challenge_tracker.py` – Main Python program.
-- `README_personal_reading_challenge_tracker.md` – Project details and run steps.
+```text
+Total pages read: 30/200
+```
 
-This project is made for practising Python OOP with a small, practical example.
+## Main File
+
+- `personal_reading_challenge_tracker.py` – Contains the `Book` and `ReadingChallenge` classes and the menu-driven program.
+
+## Note
+
+Reading progress is stored in the program while it is running. It is not saved to a file or database, so the list starts fresh when you run the program again.
+
+This project is a practical way to practise Python classes, objects, methods, lists, loops, input validation, and exception handling.
