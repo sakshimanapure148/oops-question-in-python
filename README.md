@@ -78,38 +78,41 @@ Use the same command format with another `.py` filename to run a different proje
 | [`smart_home_energy_monitor_word_puzzle.py`](smart_home_energy_monitor_word_puzzle.py) | Smart Home Energy Monitor Word Puzzle | Practise Python logic through a smart-home themed word puzzle. |
 | [`smart_plant_care_tracker.py`](smart_plant_care_tracker.py) | Smart Plant Care Tracker | Keep plant details, watering records and care reminders. |
 | [`study_session_planner.py`](study_session_planner.py) | Study Session Planner | Plan study sessions, organise topics and track progress. |
-| [`skill_learning_progress_tracker.py`](skill_learning_progress_tracker.py) | Skill Learning Progress Tracker | Track skills, learning goals, practice sessions, progress and summaries with JSON storage. |
+| [`skill_learning_progress_tracker.py`](skill_learning_progress_tracker.py) | Skill Learning Progress Tracker | Set learning goals, record and edit practice sessions, view weekly/monthly reports, and export history to CSV. |
 | [`subscription_manager.py`](subscription_manager.py) | Subscription Manager | Manage subscription plans, renewals and cancellations using inheritance. |
 | [`travel_planner.py`](travel_planner.py) | Travel Planner | Store destinations, trip details and travel budgets. |
 | [`vehicle_inheritance_polymorphism.py`](vehicle_inheritance_polymorphism.py) | Vehicle Inheritance and Polymorphism | Practise parent and child classes, method overriding and polymorphism. |
 
-## Latest Project: Skill Learning Progress Tracker
+## Featured Project: Skill Learning Progress Tracker
 
-**File:** [`skill_learning_progress_tracker.py`](skill_learning_progress_tracker.py)
+**Python file:** [`skill_learning_progress_tracker.py`](skill_learning_progress_tracker.py)  
+**Project guide:** [`README_skill_learning_progress_tracker.md`](README_skill_learning_progress_tracker.md)
 
-This menu-based project helps organise learning goals and record practice sessions.
+A menu-based application for setting learning goals and maintaining a record of practice sessions.
 
-### Features
+### Key Features
 
-- Add skills and set learning goals in hours.
-- Record practice time, topics and dates.
-- View completed hours, remaining hours and progress percentage.
+- Add skills and set target learning hours.
+- Record practice topics, duration and date.
+- View progress percentage and remaining hours.
 - Search skills and review practice history.
-- Update goals and remove skills.
-- View an overall learning summary.
-- Save and load records using a JSON file.
+- Edit or delete individual sessions.
+- Update goals and remove skills with confirmation.
+- Generate current-week and current-month reports.
+- Export practice history to CSV.
+- Store records in a JSON file for the next run.
 
-### Python Concepts
-
-Classes, objects, properties, class methods, lists, dictionaries, date calculations, validation, exception handling, JSON storage and CSV export.
-
-### Run the project
+### Run
 
 ```bash
 py skill_learning_progress_tracker.py
 ```
 
-The program creates `skill_learning_progress.json` to store learning records. CSV export creates `skill_learning_report.csv`.
+### Concepts Used
+
+Python OOP, properties, class methods, lists, dictionaries, date handling, input validation, JSON persistence and CSV export.
+
+**Data files:** `skill_learning_progress.json` stores the tracker records; `skill_learning_report.csv` is created when the export option is selected.
 
 ## Other Project Notes
 
