@@ -101,7 +101,7 @@ This menu-based project helps organise learning goals and record practice sessio
 
 ### Python Concepts
 
-Classes, objects, constructors, properties, class methods, lists, dictionaries, date validation, exception handling and JSON file handling.
+Classes, objects, properties, class methods, lists, dictionaries, date calculations, validation, exception handling, JSON storage and CSV export.
 
 ### Run the project
 
@@ -109,7 +109,7 @@ Classes, objects, constructors, properties, class methods, lists, dictionaries, 
 py skill_learning_progress_tracker.py
 ```
 
-The program creates `skill_learning_progress.json` to store learning records.
+The program creates `skill_learning_progress.json` to store learning records. CSV export creates `skill_learning_report.csv`.
 
 ## Other Project Notes
 
