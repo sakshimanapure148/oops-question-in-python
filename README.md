@@ -78,42 +78,38 @@ Use the same command format with another `.py` filename to run a different proje
 | [`smart_home_energy_monitor_word_puzzle.py`](smart_home_energy_monitor_word_puzzle.py) | Smart Home Energy Monitor Word Puzzle | Practise Python logic through a smart-home themed word puzzle. |
 | [`smart_plant_care_tracker.py`](smart_plant_care_tracker.py) | Smart Plant Care Tracker | Keep plant details, watering records and care reminders. |
 | [`study_session_planner.py`](study_session_planner.py) | Study Session Planner | Plan study sessions, organise topics and track progress. |
+| [`skill_learning_progress_tracker.py`](skill_learning_progress_tracker.py) | Skill Learning Progress Tracker | Track skills, learning goals, practice sessions, progress and summaries with JSON storage. |
 | [`subscription_manager.py`](subscription_manager.py) | Subscription Manager | Manage subscription plans, renewals and cancellations using inheritance. |
 | [`travel_planner.py`](travel_planner.py) | Travel Planner | Store destinations, trip details and travel budgets. |
 | [`vehicle_inheritance_polymorphism.py`](vehicle_inheritance_polymorphism.py) | Vehicle Inheritance and Polymorphism | Practise parent and child classes, method overriding and polymorphism. |
 
-## Latest Project: Internship Application Tracker
+## Latest Project: Skill Learning Progress Tracker
 
-**File:** [`internship_application_tracker.py`](internship_application_tracker.py)
+**File:** [`skill_learning_progress_tracker.py`](skill_learning_progress_tracker.py)
 
-This menu-based program keeps internship and job applications organised in one place.
+This menu-based project helps organise learning goals and record practice sessions.
 
 ### Features
 
-- Add a company, job role, location and applied date.
-- Create a unique tracking ID for each application.
-- View all saved applications.
-- Search applications by company name.
-- Update status: Applied, Assessment, Interview, Selected or Rejected.
-- Save an interview date, follow-up date and notes.
-- View reminders for follow-ups due today or overdue.
-- Search by company name or job role.
-- View the number of applications under each status.
+- Add skills and set learning goals in hours.
+- Record practice time, topics and dates.
+- View completed hours, remaining hours and progress percentage.
+- Search skills and review practice history.
+- Update goals and remove skills.
+- View an overall learning summary.
 - Save and load records using a JSON file.
 
-### OOP and Python Practice
+### Python Concepts
 
-Classes, objects, constructors, class attributes, instance methods, lists, searching, date validation, exception handling and JSON file handling.
+Classes, objects, constructors, properties, class methods, lists, dictionaries, date validation, exception handling and JSON file handling.
 
 ### Run the project
 
 ```bash
-py internship_application_tracker.py
+py skill_learning_progress_tracker.py
 ```
 
-The program creates `internship_applications.json` in the same folder to store application records.
-
-**Reminder:** Add a follow-up date while updating an application. Use option 5 to check follow-ups that are due today or overdue.
+The program creates `skill_learning_progress.json` to store learning records.
 
 ## Other Project Notes
 
