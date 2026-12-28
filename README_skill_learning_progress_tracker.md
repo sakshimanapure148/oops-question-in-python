@@ -53,6 +53,8 @@ python skill_learning_progress_tracker.py
 | 10 | Edit a saved practice session |
 | 11 | Delete a saved practice session |
 | 12 | Export practice history to CSV |
+| 13 | View current and longest practice streaks |
+| 14 | Generate a report for a custom date range |
 | 13 | Save and exit |
 
 ## Example
@@ -70,6 +72,12 @@ Status: In progress
 ```
 
 The progress is calculated from the total practice minutes recorded for that skill.
+
+## Practice Streak and Custom Reports
+
+**Practice streak:** Counts consecutive calendar days with at least one recorded session across all skills. The current streak remains active if the latest practice was today or yesterday. The longest streak is calculated from all saved practice dates.
+
+**Custom date report:** Select option 14 and enter a start and end date to view practice time for that range. The start date must not be after the end date.
 
 ## Reports and CSV Export
 
