@@ -278,6 +278,48 @@ class SkillTracker:
             status = "Goal completed" if skill.completed_hours >= skill.goal_hours else "In progress"
             print(f"- {skill.name}: {skill.progress:.1f}% ({status})")
 
+    def show_practice_streak(self):
+        if not self.skills:
+            print("No skills available yet.")
+            return
+
+        practice_dates = {
+            date.fromisoformat(session["date"])
+            for skill in self.skills
+            for session in skill.sessions
+        }
+        if not practice_dates:
+            print("No practice sessions recorded yet.")
+            return
+
+        today = date.today()
+        latest = max(practice_dates)
+        if latest < today - timedelta(days=1):
+            current_streak = 0
+        else:
+            current_streak = 0
+            check_day = latest
+            while check_day in practice_dates:
+                current_streak += 1
+                check_day -= timedelta(days=1)
+
+        longest_streak = 0
+        running_streak = 0
+        previous_day = None
+        for practice_day in sorted(practice_dates):
+            if previous_day and practice_day == previous_day + timedelta(days=1):
+                running_streak += 1
+            else:
+                running_streak = 1
+            longest_streak = max(longest_streak, running_streak)
+            previous_day = practice_day
+
+        print("\\n===== PRACTICE STREAK =====")
+        print(f"Current streak: {current_streak} day(s)")
+        print(f"Longest streak: {longest_streak} day(s)")
+        print(f"Days with practice: {len(practice_dates)}")
+        print(f"Last practice: {latest}")
+
     def period_report(self, period):
         today = date.today()
         if period == "week":
@@ -309,6 +351,46 @@ class SkillTracker:
         if not found:
             print("No practice sessions recorded in this period.")
         print(f"Total practice: {total // 60} hours {total % 60} minutes")
+        print(f"Period: {start} to {end}")
+
+    def custom_date_report(self):
+        print("\\n===== CUSTOM DATE REPORT =====")
+        start_text = self.read_date("Start date (YYYY-MM-DD): ")
+        if not start_text:
+            return
+        end_text = self.read_date("End date (YYYY-MM-DD): ")
+        if not end_text:
+            return
+
+        start = date.fromisoformat(start_text)
+        end = date.fromisoformat(end_text)
+        if start > end:
+            print("Start date cannot be after end date.")
+            return
+
+        total_minutes = 0
+        matched_sessions = 0
+        for skill in self.skills:
+            skill_minutes = 0
+            for session in skill.sessions:
+                session_day = date.fromisoformat(session["date"])
+                if start <= session_day <= end:
+                    skill_minutes += session["minutes"]
+                    matched_sessions += 1
+            if skill_minutes:
+                total_minutes += skill_minutes
+                print(
+                    f"- {skill.name}: "
+                    f"{skill_minutes // 60}h {skill_minutes % 60}m"
+                )
+
+        if matched_sessions == 0:
+            print("No practice sessions found in this date range.")
+        print(f"Sessions found: {matched_sessions}")
+        print(
+            f"Total practice: {total_minutes // 60} hours "
+            f"{total_minutes % 60} minutes"
+        )
         print(f"Period: {start} to {end}")
 
     def export_csv(self):
@@ -376,7 +458,9 @@ def main():
         "9": lambda: tracker.period_report("month"),
         "10": tracker.edit_session,
         "11": tracker.delete_session,
-        "12": tracker.export_csv
+        "12": tracker.export_csv,
+        "13": tracker.show_practice_streak,
+        "14": tracker.custom_date_report
     }
 
     while True:
@@ -393,10 +477,12 @@ def main():
         print("10. Edit a practice session")
         print("11. Delete a practice session")
         print("12. Export practice history to CSV")
-        print("13. Save and exit")
+        print("13. View practice streak")
+        print("14. Custom date range report")
+        print("15. Save and exit")
 
-        choice = input("Choose an option (1-13): ").strip()
-        if choice == "13":
+        choice = input("Choose an option (1-15): ").strip()
+        if choice == "15":
             tracker.save_data()
             print("Progress saved. Keep learning!")
             break
@@ -404,7 +490,7 @@ def main():
         if action:
             action()
         else:
-            print("Invalid choice. Select a number from 1 to 13.")
+            print("Invalid choice. Select a number from 1 to 15.")
 
 
 if __name__ == "__main__":
