@@ -314,7 +314,7 @@ class SkillTracker:
             longest_streak = max(longest_streak, running_streak)
             previous_day = practice_day
 
-        print("\\n===== PRACTICE STREAK =====")
+        print("\n===== PRACTICE STREAK =====")
         print(f"Current streak: {current_streak} day(s)")
         print(f"Longest streak: {longest_streak} day(s)")
         print(f"Days with practice: {len(practice_dates)}")
@@ -354,7 +354,7 @@ class SkillTracker:
         print(f"Period: {start} to {end}")
 
     def custom_date_report(self):
-        print("\\n===== CUSTOM DATE REPORT =====")
+        print("\n===== CUSTOM DATE REPORT =====")
         start_text = self.read_date("Start date (YYYY-MM-DD): ")
         if not start_text:
             return
