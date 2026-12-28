@@ -78,7 +78,7 @@ Use the same command format with another `.py` filename to run a different proje
 | [`smart_home_energy_monitor_word_puzzle.py`](smart_home_energy_monitor_word_puzzle.py) | Smart Home Energy Monitor Word Puzzle | Practise Python logic through a smart-home themed word puzzle. |
 | [`smart_plant_care_tracker.py`](smart_plant_care_tracker.py) | Smart Plant Care Tracker | Keep plant details, watering records and care reminders. |
 | [`study_session_planner.py`](study_session_planner.py) | Study Session Planner | Plan study sessions, organise topics and track progress. |
-| [`skill_learning_progress_tracker.py`](skill_learning_progress_tracker.py) | Skill Learning Progress Tracker | Set learning goals, record and edit practice sessions, view weekly/monthly reports, and export history to CSV. |
+| [`skill_learning_progress_tracker.py`](skill_learning_progress_tracker.py) | Skill Learning Progress Tracker | Set learning goals, record and edit practice sessions, track practice streaks, create weekly/monthly/custom date reports, and export history to CSV. |
 | [`subscription_manager.py`](subscription_manager.py) | Subscription Manager | Manage subscription plans, renewals and cancellations using inheritance. |
 | [`travel_planner.py`](travel_planner.py) | Travel Planner | Store destinations, trip details and travel budgets. |
 | [`vehicle_inheritance_polymorphism.py`](vehicle_inheritance_polymorphism.py) | Vehicle Inheritance and Polymorphism | Practise parent and child classes, method overriding and polymorphism. |
