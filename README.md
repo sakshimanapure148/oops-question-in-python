@@ -49,6 +49,7 @@ Use the same command format with another `.py` filename to run a different proje
 | Python file | Project / practice | Main work |
 |---|---|---|
 | [`internship_application_tracker.py`](internship_application_tracker.py) | Internship Application Tracker | Add applications, search companies, update status, save interview dates and follow-up notes, and view a status summary. |
+| [`job_interview_preparation_tracker.py`](job_interview_preparation_tracker.py) | Job Interview Preparation Tracker | Organise interview questions, track preparation status and confidence, set revision dates, and export a report. |
 | [`college_canteen_order_manager.py`](college_canteen_order_manager.py) | College Canteen Order Manager | Manage food items, stock, order tokens, order status, cancellations and sales. |
 | [`library_book_borrowing_manager.py`](library_book_borrowing_manager.py) | Library Book Borrowing Manager | Add and search books, borrow and return copies, manage member records and save data. |
 | [`campus_event_volunteer_manager.py`](campus_event_volunteer_manager.py) | Campus Event Volunteer Manager | Register volunteers, assign shifts, manage duties, attendance and discipline notes. |
@@ -113,6 +114,34 @@ py skill_learning_progress_tracker.py
 Python OOP, properties, class methods, lists, dictionaries, date handling, input validation, JSON persistence and CSV export.
 
 **Data files:** `skill_learning_progress.json` stores the tracker records; `skill_learning_report.csv` is created when the export option is selected.
+
+## Featured Project: Job Interview Preparation Tracker
+
+**Python file:** [`job_interview_preparation_tracker.py`](job_interview_preparation_tracker.py)  
+**Project guide:** [`README_job_interview_preparation_tracker.md`](README_job_interview_preparation_tracker.md)
+
+Prepare for technical interviews by organising questions topic-wise and tracking your readiness.
+
+### Key Features
+
+- Add and search questions by topic or question text.
+- Set difficulty and preparation status.
+- Rate confidence from 1 to 5.
+- Set revision dates and view pending reminders.
+- View topic-wise counts and overall readiness.
+- Export records to CSV and save data in JSON.
+
+### Run
+
+```bash
+py job_interview_preparation_tracker.py
+```
+
+### Concepts Used
+
+Classes, objects, constructors, instance methods, class methods, lists, dictionaries, date handling, validation, JSON persistence and CSV export.
+
+**Data files:** `interview_prep_data.json` stores question records; `interview_prep_report.csv` is created when the export option is selected.
 
 ## Other Project Notes
 
