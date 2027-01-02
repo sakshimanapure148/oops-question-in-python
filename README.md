@@ -117,6 +117,10 @@ Classes, objects, constructors, properties, class methods, lists, dictionaries, 
 
 **Data files:** `bill_records.json` stores bill records; `bill_payment_report.csv` is created when the export option is selected.
 
+### Latest Upgrade
+
+The Personal Bill Payment Tracker now also supports payment methods, bills due in the next seven days, category-wise payment totals and sorting by due date.
+
 ## Featured Project: Skill Learning Progress Tracker
 
 **Python file:** [`skill_learning_progress_tracker.py`](skill_learning_progress_tracker.py)  
