@@ -63,7 +63,7 @@ Use the same command format with another `.py` filename to run a different proje
 | [`community_garden_manager.py`](community_garden_manager.py) | Community Garden Manager | Organise plants, garden plots and garden records. |
 | [`course_registration_system.py`](course_registration_system.py) | Course Registration System | Manage course details, student enrolment and available seats. |
 | [`daily_expense_tracker.py`](daily_expense_tracker.py) | Daily Expense Tracker | Record expenses and calculate totals. |
-| [`monthly_savings_goal_tracker.py`](monthly_savings_goal_tracker.py) | Monthly Savings Goal Tracker | Create savings targets, record deposits, check progress and remaining amounts, and export a CSV report. |
+| [`monthly_savings_goal_tracker.py`](monthly_savings_goal_tracker.py) | Monthly Savings Goal Tracker | Create savings targets, record deposits, check progress and remaining amounts, and export a CSV report. |\n| [`personal_bill_payment_tracker.py`](personal_bill_payment_tracker.py) | Personal Bill Payment Tracker | Add, update, search and delete bills; track paid, pending and overdue status; view totals and export a CSV report. |
 | [`digital_art_commission_tracker.py`](digital_art_commission_tracker.py) | Digital Art Commission Tracker | Manage client details and art commission records. |
 | [`employee_annual_salary_calculator.py`](employee_annual_salary_calculator.py) | Employee Annual Salary Calculator | Store employee details and calculate annual salary. |
 | [`event_ticket_booking_system.py`](event_ticket_booking_system.py) | Event Ticket Booking System | Manage event details, ticket availability, bookings and cancellations. |
@@ -84,6 +84,38 @@ Use the same command format with another `.py` filename to run a different proje
 | [`subscription_manager.py`](subscription_manager.py) | Subscription Manager | Manage subscription plans, renewals and cancellations using inheritance. |
 | [`travel_planner.py`](travel_planner.py) | Travel Planner | Store destinations, trip details and travel budgets. |
 | [`vehicle_inheritance_polymorphism.py`](vehicle_inheritance_polymorphism.py) | Vehicle Inheritance and Polymorphism | Practise parent and child classes, method overriding and polymorphism. |
+
+
+| [`personal_bill_payment_tracker.py`](personal_bill_payment_tracker.py) | Personal Bill Payment Tracker | Add, update, search and delete bills; track paid, pending and overdue status; view totals and export a CSV report. |
+
+## Latest Project: Personal Bill Payment Tracker
+
+**Python file:** [`personal_bill_payment_tracker.py`](personal_bill_payment_tracker.py)  
+**Project guide:** [`README_personal_bill_payment_tracker.md`](README_personal_bill_payment_tracker.md)
+
+A menu-based application for keeping personal bill records in one place.
+
+### Key Features
+
+- Add bills with category, amount and due date.
+- Update, search and delete bill records.
+- Mark bills as paid and record the payment date.
+- View pending, paid and overdue bills.
+- Check total, paid, pending and overdue amounts.
+- Export bill details to CSV.
+- Save and reload records using JSON.
+
+### Run
+
+```bash
+py personal_bill_payment_tracker.py
+```
+
+### Concepts Used
+
+Classes, objects, constructors, properties, class methods, lists, dictionaries, date handling, input validation, JSON persistence and CSV export.
+
+**Data files:** `bill_records.json` stores bill records; `bill_payment_report.csv` is created when the export option is selected.
 
 ## Featured Project: Skill Learning Progress Tracker
 
