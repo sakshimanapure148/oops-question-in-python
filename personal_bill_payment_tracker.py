@@ -4,7 +4,7 @@ Manage bills, due dates and payment records using Python OOP.
 """
 import csv
 import json
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 DATA_FILE = Path("bill_records.json")
@@ -13,7 +13,7 @@ REPORT_FILE = Path("bill_payment_report.csv")
 
 class Bill:
     def __init__(self, bill_id, title, category, amount, due_date,
-                 status="Pending", paid_on="Not paid", note=""):
+                 status="Pending", paid_on="Not paid", note="", payment_method="Not recorded"):
         self.bill_id = bill_id
         self.title = title
         self.category = category
@@ -42,7 +42,7 @@ class Bill:
             "bill_id": self.bill_id, "title": self.title,
             "category": self.category, "amount": self.amount,
             "due_date": self.due_date, "status": self.status,
-            "paid_on": self.paid_on, "note": self.note,
+            "paid_on": self.paid_on, "note": self.note,\n            "payment_method": self.payment_method,
         }
 
     @classmethod
@@ -100,7 +100,7 @@ class BillTracker:
         self.save_data()
         return bill
 
-    def mark_bill_paid(self, bill_id):
+    def mark_bill_paid(self, bill_id, payment_method="Not recorded"):
         bill = self.find_bill(bill_id)
         if bill is None:
             raise ValueError("Bill ID not found.")
@@ -160,6 +160,36 @@ class BillTracker:
     def overdue_bills(self):
         return [bill for bill in self.bills if bill.is_overdue]
 
+    def upcoming_bills(self, days=7):
+        today = date.today()
+        last_day = today + timedelta(days=days)
+        result = []
+        for bill in self.pending_bills():
+            due = datetime.strptime(bill.due_date, "%Y-%m-%d").date()
+            if today <= due <= last_day:
+                result.append(bill)
+        return sorted(result, key=lambda bill: bill.due_date)
+
+    def category_summary(self):
+        totals = {}
+        for bill in self.bills:
+            totals.setdefault(bill.category, {"total": 0, "paid": 0, "pending": 0})
+            totals[bill.category]["total"] += bill.amount
+            if bill.status == "Paid":
+                totals[bill.category]["paid"] += bill.amount
+            else:
+                totals[bill.category]["pending"] += bill.amount
+        if not totals:
+            print("\\nNo category records available.")
+            return
+        print("\\n========== CATEGORY-WISE SUMMARY ==========")
+        for category, values in sorted(totals.items()):
+            print(f"{category}: Total ₹{values['total']:.2f} | "
+                  f"Paid ₹{values['paid']:.2f} | Pending ₹{values['pending']:.2f}")
+
+    def show_sorted_bills(self):
+        self.show_bills(sorted(self.bills, key=lambda bill: bill.due_date))
+
     def show_bills(self, bills=None):
         bills = self.bills if bills is None else bills
         if not bills:
@@ -192,7 +222,7 @@ class BillTracker:
 
     def export_csv(self):
         fields = ["bill_id", "title", "category", "amount", "due_date",
-                  "status", "paid_on", "note", "overdue"]
+                  "status", "paid_on", "payment_method", "note", "overdue"]
         with REPORT_FILE.open("w", newline="", encoding="utf-8") as file:
             writer = csv.DictWriter(file, fieldnames=fields)
             writer.writeheader()
@@ -250,8 +280,8 @@ def main():
         print("9. View overdue bills")
         print("10. View payment summary")
         print("11. Export report to CSV")
-        print("12. Exit")
-        choice = input("Choose an option (1-12): ").strip()
+        print("12. Exit")\n        print("13. View bills due in next 7 days")\n        print("14. View category-wise summary")\n        print("15. View bills sorted by due date")
+        choice = input("Choose an option (1-15): ").strip()
 
         if choice == "1":
             title = input("Bill title: ").strip()
@@ -276,7 +306,7 @@ def main():
             bill_id = read_bill_id()
             if bill_id is not None:
                 try:
-                    print(f"{tracker.mark_bill_paid(bill_id).title} marked as paid.")
+                    method = input("Payment method (Cash/UPI/Card/Bank): ").strip() or "Not recorded"\n                    print(f"{tracker.mark_bill_paid(bill_id, method).title} marked as paid.")
                 except ValueError as error:
                     print(error)
 
@@ -330,7 +360,7 @@ def main():
             print("Bill records saved. Goodbye!")
             break
         else:
-            print("Invalid choice. Select a number from 1 to 12.")
+            print("Invalid choice. Select a number from 1 to 15.")
 
 
 if __name__ == "__main__":
