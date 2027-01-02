@@ -11,7 +11,7 @@ A menu-based Python project to manage personal bills, due dates and payment reco
 - Search by bill title or category.
 - View pending, paid and overdue bills separately.
 - View total, paid, pending and overdue amounts.
-- Export bill details to a CSV report.
+- Export bill details to a CSV report.\n- Record the payment method (Cash, UPI, Card or Bank).\n- View bills due within the next seven days.\n- View category-wise paid and pending totals.\n- Sort bills by due date.
 - Save records in JSON and load them when the program starts.
 - Validate amounts, dates and bill IDs.
 
@@ -36,14 +36,14 @@ You can also use `python personal_bill_payment_tracker.py`.
 9. View overdue bills
 10. View payment summary
 11. Export report to CSV
-12. Exit
+12. Exit\n13. View bills due in next 7 days\n14. View category-wise summary\n15. View bills sorted by due date
 
 ## Files Created
 
 | File | Purpose |
 |---|---|
 | `bill_records.json` | Saves bill records between runs. |
-| `bill_payment_report.csv` | Stores the exported bill report. |
+| `bill_payment_report.csv` | Stores the exported bill report, including payment method. |
 
 ## Python Concepts Used
 
